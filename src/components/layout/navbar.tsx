@@ -6,11 +6,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Logo } from '@/components/brand/logo';
-import { buttonVariants } from '@/components/ui/button';
 import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
 import { mainNav } from '@/config/site';
 import { cn } from '@/lib/utils';
+import { AuthControls } from './auth-controls';
+import { MobileAuthActions } from './mobile-auth-actions';
 import { SearchForm } from './search-form';
 import { ThemeToggle } from './theme-toggle';
 
@@ -91,15 +92,7 @@ export function Navbar() {
           </Button>
 
           <ThemeToggle />
-
-          <div className="ml-1 hidden items-center gap-2 sm:flex">
-            <Link href="/login" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
-              Login
-            </Link>
-            <Link href="/register" className={buttonVariants({ variant: 'primary', size: 'sm' })}>
-              Register
-            </Link>
-          </div>
+          <AuthControls />
 
           <Button
             variant="ghost"
@@ -165,23 +158,7 @@ export function Navbar() {
                   </motion.div>
                 );
               })}
-
-              <div className="mt-3 grid grid-cols-2 gap-3 border-t border-line pt-4 sm:hidden">
-                <Link
-                  href="/login"
-                  onClick={() => setMenuOpen(false)}
-                  className={buttonVariants({ variant: 'secondary', size: 'md' })}
-                >
-                  Login
-                </Link>
-                <Link
-                  href="/register"
-                  onClick={() => setMenuOpen(false)}
-                  className={buttonVariants({ variant: 'primary', size: 'md' })}
-                >
-                  Register
-                </Link>
-              </div>
+              <MobileAuthActions onNavigate={() => setMenuOpen(false)} />
             </Container>
           </motion.div>
         )}
