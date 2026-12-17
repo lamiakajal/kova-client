@@ -8,8 +8,12 @@ import { getSession } from '@/lib/session';
 
 export const metadata: Metadata = { title: 'Create account' };
 
-export default async function RegisterPage() {
-  const session = await getSession();
+export default async function RegisterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ type?: string }>;
+}) {
+  const [session, { type }] = await Promise.all([getSession(), searchParams]);
   if (session) redirect(dashboardPathFor(session.user.role));
 
   return (
@@ -25,7 +29,7 @@ export default async function RegisterPage() {
         </>
       }
     >
-      <RegisterForm />
+      <RegisterForm defaultAccountType={type === 'sell' ? 'sell' : 'buy'} />
     </AuthShell>
   );
 }

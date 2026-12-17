@@ -30,7 +30,11 @@ const accountTypes = [
   },
 ] as const;
 
-export function RegisterForm() {
+export function RegisterForm({
+  defaultAccountType = 'buy',
+}: {
+  defaultAccountType?: 'buy' | 'sell';
+}) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const {
@@ -41,7 +45,7 @@ export function RegisterForm() {
     formState: { errors },
   } = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { accountType: 'buy' },
+    defaultValues: { accountType: defaultAccountType },
   });
 
   const accountType = useWatch({ control, name: 'accountType' });

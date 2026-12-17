@@ -1,29 +1,76 @@
-import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { Suspense } from 'react';
+import { CtaSection } from '@/components/home/cta-section';
+import { FeaturedListings } from '@/components/home/featured-listings';
+import { Hero } from '@/components/home/hero';
+import { HowItWorks } from '@/components/home/how-it-works';
+import { PopularCategories } from '@/components/home/popular-categories';
+import { SectionHeading } from '@/components/home/section-heading';
+import { WhyKova } from '@/components/home/why-kova';
+import { ListingGridSkeleton } from '@/components/listings/listing-grid';
 import { buttonVariants } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
-import { siteConfig } from '@/config/site';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function HomePage() {
   return (
-    <section className="py-20 sm:py-28 lg:py-36">
-      <Container className="max-w-4xl text-center">
-        <h1 className="font-serif text-5xl leading-[1.05] tracking-tight text-balance text-ink sm:text-6xl lg:text-7xl">
-          {siteConfig.tagline}
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-base text-pretty text-muted sm:text-lg">
-          {siteConfig.description}
-        </p>
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link href="/become-seller" className={buttonVariants({ size: 'lg' })}>
-            Start Selling
-          </Link>
-          <Link href="/listings" className={buttonVariants({ variant: 'secondary', size: 'lg' })}>
-            Explore Listings
-            <ArrowRight />
-          </Link>
-        </div>
-      </Container>
-    </section>
+    <>
+      <Hero />
+
+      <section className="py-20 sm:py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="Featured"
+            title="Hand-picked listings"
+            description="Recently approved pieces from verified sellers."
+            action={
+              <Link
+                href="/listings"
+                className={buttonVariants({ variant: 'secondary', size: 'md' })}
+              >
+                View all listings
+              </Link>
+            }
+          />
+          <Suspense fallback={<ListingGridSkeleton count={8} />}>
+            <FeaturedListings />
+          </Suspense>
+        </Container>
+      </section>
+
+      <HowItWorks />
+
+      <section className="py-20 sm:py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="Categories"
+            title="Popular categories"
+            description="Start with what people are looking for most."
+            action={
+              <Link
+                href="/categories"
+                className={buttonVariants({ variant: 'secondary', size: 'md' })}
+              >
+                All categories
+              </Link>
+            }
+          />
+          <Suspense
+            fallback={
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+                {Array.from({ length: 8 }, (_, index) => (
+                  <Skeleton key={index} className="aspect-[4/5] rounded-2xl" />
+                ))}
+              </div>
+            }
+          >
+            <PopularCategories />
+          </Suspense>
+        </Container>
+      </section>
+
+      <WhyKova />
+      <CtaSection />
+    </>
   );
 }
