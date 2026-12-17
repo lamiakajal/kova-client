@@ -1,26 +1,177 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* -------------------------------------------------------------------------
+ * Design tokens
+ * Light mode is the default. Dark mode is activated by the `dark` class on <html>.
+ * ----------------------------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #f7f7f5;
+  --surface: #ffffff;
+  --subtle: #efefea;
+  --line: #e4e4e0;
+  --ink: #141413;
+  --muted: #71716d;
+
+  --primary: #141413;
+  --primary-hover: #2a2a28;
+  --primary-fg: #ffffff;
+
+  --verified: #8c6239;
+  --verified-soft: #f4efea;
+  --mark-dot: #c08a55;
+
+  --success: #166534;
+  --success-soft: #dcfce7;
+  --pending: #9a3412;
+  --pending-soft: #ffedd5;
+  --danger: #991b1b;
+  --danger-soft: #fee2e2;
+
+  --focus: #8c6239;
+  --overlay: rgb(20 20 19 / 0.45);
+
+  --chart-1: #141413;
+  --chart-2: #8c6239;
+  --chart-3: #71716d;
+  --chart-4: #b9b9b3;
+  --chart-5: #d9c3a8;
+
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #09090b;
+  --surface: #121215;
+  --subtle: #18181b;
+  --line: #27272a;
+  --ink: #fafafa;
+  --muted: #a1a1aa;
+
+  --primary: #fafafa;
+  --primary-hover: #e4e4e7;
+  --primary-fg: #09090b;
+
+  --verified: #3b82f6;
+  --verified-soft: #172554;
+  --mark-dot: #3b82f6;
+
+  --success: #4ade80;
+  --success-soft: #052e16;
+  --pending: #fb923c;
+  --pending-soft: #431407;
+  --danger: #f87171;
+  --danger-soft: #450a0a;
+
+  --focus: #3b82f6;
+  --overlay: rgb(0 0 0 / 0.6);
+
+  --chart-1: #fafafa;
+  --chart-2: #3b82f6;
+  --chart-3: #a1a1aa;
+  --chart-4: #52525b;
+  --chart-5: #1e3a8a;
+
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-verified: var(--verified);
+  --color-verified-soft: var(--verified-soft);
+  --color-mark-dot: var(--mark-dot);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-pending: var(--pending);
+  --color-pending-soft: var(--pending-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-focus: var(--focus);
+  --color-overlay: var(--overlay);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, 'Times New Roman', serif;
+
+  --breakpoint-3xl: 120rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* -------------------------------------------------------------------------
+ * Base styles
+ * ----------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--verified);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--line);
+  border-radius: 9999px;
+  border: 2px solid var(--canvas);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
