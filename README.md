@@ -108,8 +108,8 @@ To create the first administrator, set `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PA
 | ----- | ------------------------------------------------- | ----------- |
 | 0     | Repository, tooling and CI                        | Done        |
 | 1     | Design system, theming, navbar, footer and toasts | Done        |
-| 2     | Authentication, roles and protected routes        | In progress |
-| 3     | Home, browse and listing detail pages             | Planned     |
+| 2     | Authentication, roles and protected routes        | Done        |
+| 3     | Home, browse and listing detail pages             | In progress |
 | 4     | Seller onboarding and listing management          | Planned     |
 | 5     | Checkout and Stripe payments                      | Planned     |
 | 6     | Buyer, seller and admin dashboards                | Planned     |
