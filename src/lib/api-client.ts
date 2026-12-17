@@ -1,5 +1,6 @@
 'use client';
 
+import { ApiError } from './api-error';
 import { authClient } from './auth-client';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api/v1';
@@ -28,19 +29,10 @@ async function getAccessToken(): Promise<string | null> {
   return data.token;
 }
 
+export { ApiError };
+
 export function clearAccessToken() {
   cachedToken = null;
-}
-
-export class ApiError extends Error {
-  constructor(
-    public readonly status: number,
-    message: string,
-    public readonly code?: string,
-  ) {
-    super(message);
-    this.name = 'ApiError';
-  }
 }
 
 interface ApiOptions extends Omit<RequestInit, 'body'> {
