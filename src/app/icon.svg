@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #141413; }
+    .k { stroke: #f7f7f5; }
+    .dot { fill: #c08a55; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #fafafa; }
+      .k { stroke: #09090b; }
+      .dot { fill: #3b82f6; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="9" />
+  <g class="k" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 8.5v15" />
+    <path d="M20.5 9 11.5 16.2" />
+    <path d="M14.2 14.3 21 23.5" />
+  </g>
+  <circle class="dot" cx="23.2" cy="8.6" r="2.1" />
+</svg>
