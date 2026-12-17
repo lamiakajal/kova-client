@@ -88,24 +88,27 @@ The app runs on `http://localhost:3000`.
 
 Only variables prefixed with `NEXT_PUBLIC_` are exposed to the browser.
 
+To create the first administrator, set `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env.local` and run `npm run seed:admin`.
+
 ## Scripts
 
-| Script              | Description                       |
-| ------------------- | --------------------------------- |
-| `npm run dev`       | Start the development server      |
-| `npm run build`     | Create a production build         |
-| `npm start`         | Serve the production build        |
-| `npm run lint`      | Lint the codebase                 |
-| `npm run typecheck` | Type-check without emitting files |
-| `npm run format`    | Format the codebase with Prettier |
+| Script               | Description                            |
+| -------------------- | -------------------------------------- |
+| `npm run dev`        | Start the development server           |
+| `npm run build`      | Create a production build              |
+| `npm start`          | Serve the production build             |
+| `npm run lint`       | Lint the codebase                      |
+| `npm run typecheck`  | Type-check without emitting files      |
+| `npm run format`     | Format the codebase with Prettier      |
+| `npm run seed:admin` | Create the first administrator account |
 
 ## Roadmap
 
 | Phase | Scope                                             | Status      |
 | ----- | ------------------------------------------------- | ----------- |
-| 0     | Repository, tooling and CI                        | In progress |
-| 1     | Design system, theming, navbar, footer and toasts | Planned     |
-| 2     | Authentication, roles and protected routes        | Planned     |
+| 0     | Repository, tooling and CI                        | Done        |
+| 1     | Design system, theming, navbar, footer and toasts | Done        |
+| 2     | Authentication, roles and protected routes        | In progress |
 | 3     | Home, browse and listing detail pages             | Planned     |
 | 4     | Seller onboarding and listing management          | Planned     |
 | 5     | Checkout and Stripe payments                      | Planned     |
