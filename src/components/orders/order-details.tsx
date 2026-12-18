@@ -6,6 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { formatDateTime, formatMoney } from '@/lib/format';
 import type { Order } from '@/lib/types';
 import { CancelOrderButton, DeliverButton, RefundButton, ShipButton } from './order-actions';
+import { ReviewCard } from '@/components/reviews/review-card';
+import { ReviewDialog } from '@/components/reviews/review-dialog';
 import { OrderTimeline } from './order-timeline';
 import { shortOrderId, type OrderViewer } from './orders-table';
 
@@ -81,6 +83,33 @@ export function OrderDetails({ order, viewer }: { order: Order; viewer: OrderVie
             </div>
           </CardContent>
         </Card>
+
+        {viewer === 'buyer' && order.status === 'delivered' && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Your review</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {order.review ? (
+                <ReviewCard
+                  rating={order.review.rating}
+                  comment={order.review.comment}
+                  date={order.review.createdAt}
+                />
+              ) : (
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-sm text-muted">
+                    How did it go? Your review helps other buyers shop with confidence.
+                  </p>
+                  <ReviewDialog
+                    orderId={order.id}
+                    sellerName={order.seller?.businessName ?? order.seller?.name ?? 'the seller'}
+                  />
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        )}
 
         <Card>
           <CardHeader>
