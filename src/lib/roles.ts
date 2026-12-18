@@ -31,6 +31,7 @@ export function accountMenuLinks(role: string | null | undefined): MenuLink[] {
     links.push({ label: 'My Orders', href: '/dashboard/user/orders' });
   }
 
+  if (role !== 'admin') links.push({ label: 'Wishlist', href: '/wishlist' });
   links.push({ label: 'Profile Settings', href: `${home}/profile` });
   return links;
 }
