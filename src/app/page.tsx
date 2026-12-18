@@ -4,6 +4,7 @@ import { CtaSection } from '@/components/home/cta-section';
 import { FeaturedListings } from '@/components/home/featured-listings';
 import { Hero } from '@/components/home/hero';
 import { HowItWorks } from '@/components/home/how-it-works';
+import { TrustMarquee } from '@/components/home/trust-marquee';
 import { PopularCategories } from '@/components/home/popular-categories';
 import { SectionHeading } from '@/components/home/section-heading';
 import { WhyKova } from '@/components/home/why-kova';
@@ -16,6 +17,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <TrustMarquee />
 
       <section className="py-20 sm:py-24">
         <Container>

@@ -21,6 +21,12 @@
   --verified: #8c6239;
   --verified-soft: #f4efea;
   --mark-dot: #c08a55;
+  --accent: #8c6239;
+  --accent-soft: #f4efea;
+  --wash: #f0eae0;
+  --cta-bg: #1f150c;
+  --cta-fg: #f8f1e7;
+  --cta-glow: #c08a55;
 
   --success: #166534;
   --success-soft: #dcfce7;
@@ -56,6 +62,12 @@
   --verified: #3b82f6;
   --verified-soft: #172554;
   --mark-dot: #3b82f6;
+  --accent: #60a5fa;
+  --accent-soft: #172554;
+  --wash: #0d111a;
+  --cta-bg: #0b1a33;
+  --cta-fg: #fafafa;
+  --cta-glow: #3b82f6;
 
   --success: #4ade80;
   --success-soft: #052e16;
@@ -89,6 +101,12 @@
   --color-verified: var(--verified);
   --color-verified-soft: var(--verified-soft);
   --color-mark-dot: var(--mark-dot);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-wash: var(--wash);
+  --color-cta-bg: var(--cta-bg);
+  --color-cta-fg: var(--cta-fg);
+  --color-cta-glow: var(--cta-glow);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-pending: var(--pending);
@@ -162,7 +180,40 @@ body {
   background-color: var(--muted);
 }
 
+/* Decorative motion */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.dot-grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--ink) 14%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

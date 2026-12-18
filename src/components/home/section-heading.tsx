@@ -25,7 +25,8 @@ export function SectionHeading({
     >
       <div className="max-w-2xl">
         {eyebrow && (
-          <p className="mb-3 text-xs font-semibold tracking-[0.14em] text-verified uppercase">
+          <p className="mb-3 flex items-center gap-3 text-xs font-semibold tracking-[0.14em] text-accent uppercase">
+            <span aria-hidden="true" className="h-px w-8 bg-accent" />
             {eyebrow}
           </p>
         )}

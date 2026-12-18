@@ -31,7 +31,7 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="border-y border-line bg-surface py-20 sm:py-24">
+    <section id="how-it-works" className="border-b border-line bg-wash py-20 sm:py-24">
       <Container>
         <SectionHeading
           eyebrow="How Kova works"
@@ -42,12 +42,12 @@ export function HowItWorks() {
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
             <Reveal key={step.title} delay={index * 0.08}>
-              <li className="h-full rounded-2xl border border-line bg-canvas p-6">
+              <li className="h-full rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent/50">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink">
+                  <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent-soft text-accent">
                     <step.icon className="size-5" />
                   </span>
-                  <span className="font-serif text-3xl text-muted/60">0{index + 1}</span>
+                  <span className="font-serif text-4xl text-accent/40">0{index + 1}</span>
                 </div>
                 <h3 className="mt-6 text-base font-semibold text-ink">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
