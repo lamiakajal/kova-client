@@ -7,6 +7,7 @@ import { HowItWorks } from '@/components/home/how-it-works';
 import { TrustMarquee } from '@/components/home/trust-marquee';
 import { PopularCategories } from '@/components/home/popular-categories';
 import { SectionHeading } from '@/components/home/section-heading';
+import { Testimonials } from '@/components/home/testimonials';
 import { WhyKova } from '@/components/home/why-kova';
 import { ListingGridSkeleton } from '@/components/listings/listing-grid';
 import { buttonVariants } from '@/components/ui/button';
@@ -72,6 +73,9 @@ export default function HomePage() {
       </section>
 
       <WhyKova />
+      <Suspense fallback={null}>
+        <Testimonials />
+      </Suspense>
       <CtaSection />
     </>
   );

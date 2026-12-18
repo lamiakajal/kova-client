@@ -8,7 +8,10 @@ import { ListingGallery } from '@/components/listings/listing-gallery';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
-import { getListing } from '@/lib/data';
+import { ReviewCard } from '@/components/reviews/review-card';
+import { StarRating } from '@/components/reviews/star-rating';
+import { WishlistButton } from '@/components/wishlist/wishlist-button';
+import { getListing, getSellerReviews } from '@/lib/data';
 import { ApiError } from '@/lib/api-error';
 import { formatDate, formatMonthYear, formatPrice } from '@/lib/format';
 import { getSession } from '@/lib/session';
@@ -42,6 +45,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function ListingDetailsPage({ params }: { params: Params }) {
   const { id } = await params;
   const [listing, session] = await Promise.all([loadListing(id), getSession()]);
+  const reviews = listing.seller
+    ? await getSellerReviews(listing.seller.id).catch(() => null)
+    : null;
 
   const isOwnListing = session?.user.id === listing.seller?.id;
   const isAdmin = session?.user.role === 'admin';
@@ -96,7 +102,7 @@ export default async function ListingDetailsPage({ params }: { params: Params })
             </div>
           </dl>
 
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap gap-3">
             {isOwnListing || isAdmin ? (
               <p className="rounded-xl border border-line bg-subtle p-4 text-sm text-muted">
                 {isOwnListing
@@ -111,6 +117,7 @@ export default async function ListingDetailsPage({ params }: { params: Params })
                 Buy Now
               </Link>
             )}
+            <WishlistButton listingId={listing.id} variant="labelled" />
           </div>
 
           <ul className="mt-6 space-y-3 text-sm text-ink">
@@ -152,6 +159,12 @@ export default async function ListingDetailsPage({ params }: { params: Params })
                   <p className="text-sm text-muted">
                     Member since {formatMonthYear(listing.seller.memberSince)}
                   </p>
+                  {listing.seller.rating?.average ? (
+                    <p className="mt-1 flex items-center gap-2 text-sm text-muted">
+                      <StarRating rating={listing.seller.rating.average} size="sm" />
+                      {listing.seller.rating.average} ({listing.seller.rating.count})
+                    </p>
+                  ) : null}
                 </div>
                 {listing.seller.verified && (
                   <Badge tone="verified" className="ml-auto shrink-0">
@@ -164,6 +177,26 @@ export default async function ListingDetailsPage({ params }: { params: Params })
           )}
         </div>
       </div>
+
+      {reviews && reviews.items.length > 0 && (
+        <section className="mt-16 border-t border-line pt-10">
+          <h2 className="font-serif text-3xl tracking-tight text-ink">
+            What buyers say about this seller
+          </h2>
+          <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {reviews.items.map((review) => (
+              <ReviewCard
+                key={review.id}
+                rating={review.rating}
+                comment={review.comment}
+                author={review.reviewer}
+                subject={review.listingTitle}
+                date={review.createdAt}
+              />
+            ))}
+          </div>
+        </section>
+      )}
     </Container>
   );
 }

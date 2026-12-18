@@ -30,6 +30,7 @@ export interface Listing {
     image: string | null;
     verified: boolean;
     memberSince: string | null;
+    rating?: { average: number | null; count: number };
   } | null;
 }
 
@@ -98,6 +99,7 @@ export interface Order {
   shippingAddress: ShippingAddress | null;
   payment: { transactionId: string; method: string | null } | null;
   timeline: { status: string; label: string; at: string }[];
+  review: { rating: number; comment: string; createdAt: string } | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -105,4 +107,30 @@ export interface Order {
 export interface PaginatedOrders {
   items: Order[];
   pagination: { page: number; limit: number; total: number; totalPages: number };
+}
+
+export interface PublicReview {
+  id: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+  reviewer: string;
+  listingTitle: string;
+}
+
+export interface MyReview {
+  id: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+  orderId: string;
+  listing: { id: string; title: string; image: string | null };
+}
+
+export interface BuyerOverview {
+  totalOrders: number;
+  totalSpent: number;
+  wishlistCount: number;
+  recentOrders: Order[];
+  recentReviews: MyReview[];
 }
