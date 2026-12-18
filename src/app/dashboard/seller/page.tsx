@@ -53,7 +53,18 @@ export default async function SellerDashboardPage() {
       title={`Welcome, ${session.user.name.split(' ')[0]}`}
       description="Manage your listings, sales and shop profile."
     >
-      <Badge tone="verified">Verified seller</Badge>
+      <div className="flex flex-wrap items-center gap-3">
+        <Badge tone="verified">Verified seller</Badge>
+        <Link href="/dashboard/seller/listings/create" className={buttonVariants({ size: 'md' })}>
+          Create listing
+        </Link>
+        <Link
+          href="/dashboard/seller/listings"
+          className={buttonVariants({ variant: 'secondary', size: 'md' })}
+        >
+          My listings
+        </Link>
+      </div>
     </AccountPanel>
   );
 }
