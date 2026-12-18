@@ -25,4 +25,11 @@ export async function requireRole(...allowed: Role[]) {
   return session;
 }
 
+/** Seller-only pages: the account must be a seller whose application has been approved. */
+export async function requireApprovedSeller() {
+  const session = await requireRole('seller');
+  if (session.user.sellerStatus !== 'approved') redirect('/dashboard/seller');
+  return session;
+}
+
 export { dashboardPathFor };
