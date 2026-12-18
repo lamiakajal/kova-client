@@ -64,3 +64,45 @@ export interface AppNotification {
   isRead: boolean;
   createdAt: string;
 }
+
+export type OrderStatus =
+  'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled' | 'refunded';
+export type PaymentStatus = 'unpaid' | 'paid' | 'failed' | 'refunded';
+
+export interface ShippingAddress {
+  fullName: string;
+  phone: string;
+  line1: string;
+  line2?: string;
+  city: string;
+  state?: string;
+  postalCode: string;
+  country: string;
+}
+
+export interface Order {
+  id: string;
+  status: OrderStatus;
+  paymentStatus: PaymentStatus;
+  amount: number;
+  currency: string;
+  listing: {
+    id: string;
+    title: string;
+    image: string | null;
+    condition?: string;
+    location?: string;
+  };
+  buyer: { id: string; name: string } | null;
+  seller: { id: string; name: string; businessName: string | null } | null;
+  shippingAddress: ShippingAddress | null;
+  payment: { transactionId: string; method: string | null } | null;
+  timeline: { status: string; label: string; at: string }[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PaginatedOrders {
+  items: Order[];
+  pagination: { page: number; limit: number; total: number; totalPages: number };
+}
