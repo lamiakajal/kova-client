@@ -7,6 +7,7 @@ import { FooterGate } from '@/components/layout/footer-gate';
 import { Navbar } from '@/components/layout/navbar';
 import { ScrollProgress } from '@/components/layout/scroll-progress';
 import { ThemeProvider } from '@/components/providers/theme-provider';
+import { WishlistProvider } from '@/components/wishlist/wishlist-provider';
 import { siteConfig } from '@/config/site';
 import './globals.css';
 
@@ -56,16 +57,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <body className="flex min-h-dvh flex-col antialiased">
         <ThemeProvider>
-          <ScrollProgress />
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <FooterGate>
-            <Footer />
-          </FooterGate>
-          <BackToTop />
-          <Toaster />
+          <WishlistProvider>
+            <ScrollProgress />
+            <Navbar />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <FooterGate>
+              <Footer />
+            </FooterGate>
+            <BackToTop />
+            <Toaster />
+          </WishlistProvider>
         </ThemeProvider>
       </body>
     </html>
