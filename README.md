@@ -110,8 +110,8 @@ To create the first administrator, set `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PA
 | 1     | Design system, theming, navbar, footer and toasts | Done        |
 | 2     | Authentication, roles and protected routes        | Done        |
 | 3     | Home, browse and listing detail pages             | Done        |
-| 4     | Seller onboarding and listing management          | In progress |
-| 5     | Checkout and Stripe payments                      | Planned     |
+| 4     | Seller onboarding and listing management          | Done        |
+| 5     | Checkout and Stripe payments                      | In progress |
 | 6     | Buyer, seller and admin dashboards                | Planned     |
 | 7     | Reviews, wishlist and notifications               | Planned     |
 | 8     | Kova Concierge, polish and responsive audit       | Planned     |
