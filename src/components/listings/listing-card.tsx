@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { buttonVariants } from '@/components/ui/button';
 import { formatPrice } from '@/lib/format';
 import type { Listing } from '@/lib/types';
+import { WishlistButton } from '@/components/wishlist/wishlist-button';
 import { ConditionBadge } from './condition-badge';
 import { ListingImage } from './listing-image';
 
@@ -15,24 +16,27 @@ export function ListingCard({
 }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-muted/50">
-      <Link
-        href={`/listings/${listing.id}`}
-        className="relative block aspect-[4/3] overflow-hidden bg-subtle"
-        tabIndex={-1}
-        aria-hidden="true"
-      >
-        <ListingImage
-          src={listing.images[0]}
-          alt={listing.title}
-          sizes="(min-width: 1280px) 22vw, (min-width: 768px) 33vw, 100vw"
-          priority={priority}
-          className="transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-        <ConditionBadge
-          condition={listing.condition}
-          className="absolute top-3 left-3 border border-line bg-surface text-ink"
-        />
-      </Link>
+      <div className="relative">
+        <Link
+          href={`/listings/${listing.id}`}
+          className="relative block aspect-[4/3] overflow-hidden bg-subtle"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <ListingImage
+            src={listing.images[0]}
+            alt={listing.title}
+            sizes="(min-width: 1280px) 22vw, (min-width: 768px) 33vw, 100vw"
+            priority={priority}
+            className="transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+          <ConditionBadge
+            condition={listing.condition}
+            className="absolute top-3 left-3 border border-line bg-surface text-ink"
+          />
+        </Link>
+        <WishlistButton listingId={listing.id} className="absolute top-3 right-3" />
+      </div>
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <p className="text-xs font-medium tracking-wide text-muted uppercase">

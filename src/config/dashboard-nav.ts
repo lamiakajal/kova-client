@@ -1,7 +1,9 @@
 import {
   ClipboardCheck,
+  Heart,
   LayoutDashboard,
   PackagePlus,
+  Star,
   Receipt,
   ShoppingBag,
   Truck,
@@ -45,6 +47,7 @@ export function dashboardLinks(role: string, sellerStatus?: string | null): Dash
           ]
         : [{ label: 'Reapply', href: '/dashboard/user/become-seller', icon: UserPlus }]),
       { label: 'My Purchases', href: '/dashboard/seller/purchases', icon: ShoppingBag },
+      { label: 'Wishlist', href: '/wishlist', icon: Heart },
       { label: 'Profile', href: '/dashboard/seller/profile', icon: UserCog },
     ];
   }
@@ -52,6 +55,8 @@ export function dashboardLinks(role: string, sellerStatus?: string | null): Dash
   return [
     { label: 'Overview', href: '/dashboard/user', icon: LayoutDashboard },
     { label: 'My Orders', href: '/dashboard/user/orders', icon: ShoppingBag },
+    { label: 'My Reviews', href: '/dashboard/user/reviews', icon: Star },
+    { label: 'Wishlist', href: '/wishlist', icon: Heart },
     { label: 'Become a Seller', href: '/dashboard/user/become-seller', icon: UserPlus },
     { label: 'Profile', href: '/dashboard/user/profile', icon: UserCog },
   ];

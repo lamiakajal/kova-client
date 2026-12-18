@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'motion/react';
-import { LayoutDashboard, LogOut, Package, Settings, Store } from 'lucide-react';
+import { Heart, LayoutDashboard, LogOut, Package, Settings, Store } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -51,6 +51,7 @@ const linkIcons = {
   Dashboard: LayoutDashboard,
   'My Listings': Store,
   'My Orders': Package,
+  Wishlist: Heart,
   'Profile Settings': Settings,
 } as const;
 
