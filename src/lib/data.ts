@@ -1,6 +1,6 @@
 import { ApiError } from './api-error';
 import { PAGE_SIZE, type ListingSearchParams } from './listing-search';
-import type { Category, Listing, PaginatedListings } from './types';
+import type { Category, Listing, PaginatedListings, PublicReview } from './types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api/v1';
 
@@ -68,4 +68,19 @@ export function searchListings(params: ListingSearchParams) {
 /** Fetching a listing counts as a page view, so it is never cached. */
 export function getListing(id: string) {
   return apiGet<Listing>(`/listings/${encodeURIComponent(id)}`);
+}
+
+export async function getTestimonials(limit = 6) {
+  const data = await apiGet<{ items: PublicReview[] }>(`/reviews/testimonials?limit=${limit}`, {
+    revalidate: 120,
+  });
+  return data.items;
+}
+
+export async function getSellerReviews(sellerId: string, limit = 5) {
+  const data = await apiGet<{ items: PublicReview[]; pagination: { total: number } }>(
+    `/reviews/seller/${encodeURIComponent(sellerId)}?limit=${limit}`,
+    { revalidate: 60 },
+  );
+  return data;
 }
