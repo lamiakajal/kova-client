@@ -2,6 +2,7 @@ import { betterAuth } from 'better-auth';
 import { mongodbAdapter } from 'better-auth/adapters/mongodb';
 import { APIError, createAuthMiddleware } from 'better-auth/api';
 import { nextCookies } from 'better-auth/next-js';
+import { ObjectId } from 'mongodb';
 import { jwt } from 'better-auth/plugins';
 import { db, mongoClient } from './mongodb';
 import { getPasswordError } from './validators/auth';
@@ -81,6 +82,22 @@ export const auth = betterAuth({
               wishlist: [],
             },
           };
+        },
+        after: async (user) => {
+          // Sellers who sign up directly enter the same review queue as upgrade requests.
+          if (user.accountType !== 'sell') return;
+          await db.collection('sellerApplications').insertOne({
+            userId: new ObjectId(user.id),
+            businessName: user.businessName ?? '',
+            businessDescription: user.businessDescription ?? '',
+            nidOrDocument: null,
+            source: 'registration',
+            status: 'pending',
+            reviewedBy: null,
+            reviewedAt: null,
+            note: null,
+            createdAt: new Date(),
+          });
         },
       },
     },
