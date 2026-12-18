@@ -2,6 +2,9 @@ import {
   ClipboardCheck,
   LayoutDashboard,
   PackagePlus,
+  Receipt,
+  ShoppingBag,
+  Truck,
   Store,
   UserCog,
   UserPlus,
@@ -21,6 +24,7 @@ export function dashboardLinks(role: string, sellerStatus?: string | null): Dash
       { label: 'Overview', href: '/dashboard/admin', icon: LayoutDashboard },
       { label: 'Sellers', href: '/dashboard/admin/sellers', icon: UserPlus },
       { label: 'Listings', href: '/dashboard/admin/listings', icon: ClipboardCheck },
+      { label: 'Orders', href: '/dashboard/admin/orders', icon: Receipt },
       { label: 'Profile', href: '/dashboard/admin/profile', icon: UserCog },
     ];
   }
@@ -37,14 +41,17 @@ export function dashboardLinks(role: string, sellerStatus?: string | null): Dash
               href: '/dashboard/seller/listings/create',
               icon: PackagePlus,
             },
+            { label: 'My Sales', href: '/dashboard/seller/sales', icon: Truck },
           ]
         : [{ label: 'Reapply', href: '/dashboard/user/become-seller', icon: UserPlus }]),
+      { label: 'My Purchases', href: '/dashboard/seller/purchases', icon: ShoppingBag },
       { label: 'Profile', href: '/dashboard/seller/profile', icon: UserCog },
     ];
   }
 
   return [
     { label: 'Overview', href: '/dashboard/user', icon: LayoutDashboard },
+    { label: 'My Orders', href: '/dashboard/user/orders', icon: ShoppingBag },
     { label: 'Become a Seller', href: '/dashboard/user/become-seller', icon: UserPlus },
     { label: 'Profile', href: '/dashboard/user/profile', icon: UserCog },
   ];
