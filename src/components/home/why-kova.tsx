@@ -55,8 +55,8 @@ export function WhyKova() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {benefits.map((benefit, index) => (
             <Reveal key={benefit.title} delay={index * 0.06} className={cn(benefit.span)}>
-              <div className="group h-full rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-muted/50 sm:p-8">
-                <span className="inline-flex size-12 items-center justify-center rounded-full bg-verified-soft text-verified transition-transform duration-300 group-hover:scale-110">
+              <div className="group h-full rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent/50 sm:p-8">
+                <span className="inline-flex size-12 items-center justify-center rounded-full bg-accent-soft text-accent transition-transform duration-300 group-hover:scale-110">
                   <benefit.icon className="size-5" />
                 </span>
                 <h3 className="mt-6 text-lg font-semibold tracking-tight text-ink">
