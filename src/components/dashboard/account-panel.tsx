@@ -1,24 +1,24 @@
 import type { ReactNode } from 'react';
-import { Container } from '@/components/ui/container';
+import { PageHeader } from './page-header';
 
 interface AccountPanelProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
   children?: ReactNode;
 }
 
+/** Standard header plus content area used by dashboard overview pages. */
 export function AccountPanel({ eyebrow, title, description, children }: AccountPanelProps) {
   return (
-    <section className="py-12 sm:py-16">
-      <Container className="max-w-4xl">
-        <p className="text-sm font-medium tracking-wide text-muted uppercase">{eyebrow}</p>
-        <h1 className="mt-3 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-          {title}
-        </h1>
-        <p className="mt-4 max-w-2xl text-muted">{description}</p>
-        {children && <div className="mt-10">{children}</div>}
-      </Container>
-    </section>
+    <div>
+      {eyebrow && (
+        <p className="mb-3 text-xs font-semibold tracking-[0.14em] text-verified uppercase">
+          {eyebrow}
+        </p>
+      )}
+      <PageHeader title={title} description={description} />
+      {children}
+    </div>
   );
 }
