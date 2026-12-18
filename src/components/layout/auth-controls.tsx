@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useSession } from '@/lib/auth-client';
+import { NotificationBell } from '@/components/notifications/notification-bell';
 import { UserMenu } from './user-menu';
 
 /** Desktop area of the navbar: sign-in actions for guests, account menu for members. */
@@ -14,7 +15,8 @@ export function AuthControls() {
 
   if (session) {
     return (
-      <div className="ml-1">
+      <div className="ml-1 flex items-center gap-1">
+        <NotificationBell />
         <UserMenu user={session.user} />
       </div>
     );
