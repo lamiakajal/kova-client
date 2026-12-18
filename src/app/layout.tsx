@@ -3,6 +3,7 @@ import { Inter, Instrument_Serif } from 'next/font/google';
 import { Toaster } from '@/components/feedback/toaster';
 import { BackToTop } from '@/components/layout/back-to-top';
 import { Footer } from '@/components/layout/footer';
+import { FooterGate } from '@/components/layout/footer-gate';
 import { Navbar } from '@/components/layout/navbar';
 import { ScrollProgress } from '@/components/layout/scroll-progress';
 import { ThemeProvider } from '@/components/providers/theme-provider';
@@ -60,7 +61,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main id="main-content" className="flex-1">
             {children}
           </main>
-          <Footer />
+          <FooterGate>
+            <Footer />
+          </FooterGate>
           <BackToTop />
           <Toaster />
         </ThemeProvider>
