@@ -2,6 +2,7 @@ import {
   ClipboardCheck,
   CreditCard,
   Heart,
+  Inbox,
   Layers,
   Users,
   LayoutDashboard,
@@ -34,6 +35,7 @@ export function dashboardLinks(role: string, sellerStatus?: string | null): Dash
       { label: 'Orders', href: '/dashboard/admin/orders', icon: Receipt },
       { label: 'Transactions', href: '/dashboard/admin/transactions', icon: CreditCard },
       { label: 'Reviews', href: '/dashboard/admin/reviews', icon: Star },
+      { label: 'Messages', href: '/dashboard/admin/messages', icon: Inbox },
       { label: 'Profile', href: '/dashboard/admin/profile', icon: UserCog },
     ];
   }
