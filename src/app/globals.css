@@ -3,30 +3,40 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* -------------------------------------------------------------------------
- * Design tokens
+ * Design tokens: Terracotta & Ivory
  * Light mode is the default. Dark mode is activated by the `dark` class on <html>.
  * ----------------------------------------------------------------------- */
 :root {
-  --canvas: #f7f7f5;
+  --canvas: #fbf8f4;
   --surface: #ffffff;
-  --subtle: #efefea;
-  --line: #e4e4e0;
-  --ink: #141413;
-  --muted: #71716d;
+  --subtle: #f3ece3;
+  --line: #e6dbd0;
+  --ink: #261c18;
+  --muted: #6b5b53;
 
-  --primary: #141413;
-  --primary-hover: #2a2a28;
-  --primary-fg: #ffffff;
+  --primary: #261c18;
+  --primary-hover: #3a2d27;
+  --primary-fg: #fbf8f4;
 
-  --verified: #8c6239;
-  --verified-soft: #f4efea;
-  --mark-dot: #c08a55;
-  --accent: #8c6239;
-  --accent-soft: #f4efea;
-  --wash: #f0eae0;
-  --cta-bg: #1f150c;
-  --cta-fg: #f8f1e7;
-  --cta-glow: #c08a55;
+  /* Brand terracotta. Use for fills, icons and large display text. */
+  --accent: #c45c3e;
+  --accent-soft: rgba(196, 92, 62, 0.12);
+  /* Deeper shades that keep small text and white-on-colour labels above 4.5:1. */
+  --accent-text: #a94a2c;
+  --accent-solid: #b4502f;
+  --accent-solid-fg: #ffffff;
+
+  --badge-bg: #f4e2db;
+  --badge-fg: #9f4329;
+  --verified: var(--badge-fg);
+  --verified-soft: var(--badge-bg);
+
+  --mark-dot: #c45c3e;
+  --mark-ribbon: #e8825f;
+  --wash: #f3ece3;
+  --cta-bg: #261c18;
+  --cta-fg: #fbf8f4;
+  --cta-glow: #c45c3e;
 
   --success: #166534;
   --success-soft: #dcfce7;
@@ -35,39 +45,45 @@
   --danger: #991b1b;
   --danger-soft: #fee2e2;
 
-  --focus: #8c6239;
-  --overlay: rgb(20 20 19 / 0.45);
+  --focus: #c45c3e;
+  --overlay: rgb(38 28 24 / 0.5);
 
-  --chart-1: #141413;
-  --chart-2: #8c6239;
-  --chart-3: #71716d;
-  --chart-4: #b9b9b3;
-  --chart-5: #d9c3a8;
+  --chart-1: #261c18;
+  --chart-2: #c45c3e;
+  --chart-3: #6b5b53;
+  --chart-4: #d9c9bc;
+  --chart-5: #e8b9a8;
 
   color-scheme: light;
 }
 
 .dark {
-  --canvas: #09090b;
-  --surface: #121215;
-  --subtle: #18181b;
-  --line: #27272a;
-  --ink: #fafafa;
-  --muted: #a1a1aa;
+  --canvas: #161210;
+  --surface: #211b18;
+  --subtle: #2b231f;
+  --line: #3b312b;
+  --ink: #f5efea;
+  --muted: #b8a89e;
 
-  --primary: #fafafa;
-  --primary-hover: #e4e4e7;
-  --primary-fg: #09090b;
+  --primary: #e07a5f;
+  --primary-hover: #e88d75;
+  --primary-fg: #161210;
 
-  --verified: #3b82f6;
-  --verified-soft: #172554;
-  --mark-dot: #3b82f6;
-  --accent: #60a5fa;
-  --accent-soft: #172554;
-  --wash: #0d111a;
-  --cta-bg: #0b1a33;
-  --cta-fg: #fafafa;
-  --cta-glow: #3b82f6;
+  --accent: #e07a5f;
+  --accent-soft: rgba(224, 122, 95, 0.16);
+  --accent-text: #e07a5f;
+  --accent-solid: #e07a5f;
+  --accent-solid-fg: #161210;
+
+  --badge-bg: #352620;
+  --badge-fg: #f09b84;
+
+  --mark-dot: #e07a5f;
+  --mark-ribbon: #b8472b;
+  --wash: #1b1613;
+  --cta-bg: #2b231f;
+  --cta-fg: #f5efea;
+  --cta-glow: #e07a5f;
 
   --success: #4ade80;
   --success-soft: #052e16;
@@ -76,14 +92,14 @@
   --danger: #f87171;
   --danger-soft: #450a0a;
 
-  --focus: #3b82f6;
-  --overlay: rgb(0 0 0 / 0.6);
+  --focus: #e07a5f;
+  --overlay: rgb(0 0 0 / 0.65);
 
-  --chart-1: #fafafa;
-  --chart-2: #3b82f6;
-  --chart-3: #a1a1aa;
-  --chart-4: #52525b;
-  --chart-5: #1e3a8a;
+  --chart-1: #f5efea;
+  --chart-2: #e07a5f;
+  --chart-3: #b8a89e;
+  --chart-4: #5a4a42;
+  --chart-5: #8a4a38;
 
   color-scheme: dark;
 }
@@ -98,11 +114,15 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-solid-fg: var(--accent-solid-fg);
   --color-verified: var(--verified);
   --color-verified-soft: var(--verified-soft);
   --color-mark-dot: var(--mark-dot);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
+  --color-mark-ribbon: var(--mark-ribbon);
   --color-wash: var(--wash);
   --color-cta-bg: var(--cta-bg);
   --color-cta-fg: var(--cta-fg);
@@ -122,7 +142,7 @@
   --color-chart-5: var(--chart-5);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, 'Times New Roman', serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, 'Times New Roman', serif;
 
   --breakpoint-3xl: 120rem;
 }
@@ -145,8 +165,15 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Playfair Display is loaded in weights 500 and 600, so headlines default to 500. */
+@layer components {
+  .font-serif {
+    font-weight: 500;
+  }
+}
+
 ::selection {
-  background-color: var(--verified);
+  background-color: var(--accent);
   color: #ffffff;
 }
 
@@ -209,9 +236,84 @@ body {
   mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
 
+/* Brand: a terracotta ribbon of light that travels along the strokes of the K. */
+@keyframes ribbon-run {
+  from {
+    stroke-dashoffset: 0.45;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.logo-ribbon {
+  stroke-dasharray: 0.3 0.7;
+  animation: ribbon-run 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.logo-ribbon:nth-of-type(2) {
+  animation-delay: 0.25s;
+}
+
+.logo-ribbon:nth-of-type(3) {
+  animation-delay: 0.5s;
+}
+
+.logo-ring {
+  transform-origin: 16px 16px;
+  stroke-dasharray: 0.22 0.78;
+  animation: ring-spin 6s linear infinite;
+}
+
+/* Wordmark: a soft terracotta shimmer passes across the lettering. */
+@keyframes wordmark-shimmer {
+  from {
+    background-position: 160% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+
+.wordmark {
+  color: var(--ink);
+  background-image: linear-gradient(
+    100deg,
+    var(--ink) 0%,
+    var(--ink) 40%,
+    var(--accent) 50%,
+    var(--ink) 60%,
+    var(--ink) 100%
+  );
+  background-size: 250% 100%;
+  background-position: 160% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: wordmark-shimmer 4.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;
+  }
+
+  .logo-ribbon,
+  .logo-ring {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .wordmark {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
   }
 
   html {
