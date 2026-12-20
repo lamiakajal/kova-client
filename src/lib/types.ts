@@ -134,3 +134,84 @@ export interface BuyerOverview {
   recentOrders: Order[];
   recentReviews: MyReview[];
 }
+
+export interface MonthlyPoint {
+  month: string;
+  [key: string]: string | number;
+}
+
+export interface SellerOverview {
+  listings: { total: number; active: number; pending: number; sold: number; rejected: number };
+  totalOrders: number;
+  revenue: number;
+  pendingShipments: number;
+  monthly: MonthlyPoint[];
+  recentOrders: Order[];
+}
+
+export interface AdminOverview {
+  totalUsers: number;
+  sellers: { pending: number; approved: number; rejected: number };
+  listings: { total: number; active: number; pending: number; sold: number; rejected: number };
+  totalOrders: number;
+  revenue: number;
+  monthly: MonthlyPoint[];
+  popularCategories: { name: string; count: number }[];
+  applications: { pending: number; approved: number; rejected: number; monthly: MonthlyPoint[] };
+}
+
+export interface Account {
+  id: string;
+  name: string;
+  email: string;
+  image: string | null;
+  role: 'user' | 'seller' | 'admin';
+  sellerStatus: 'pending' | 'approved' | 'rejected' | null;
+  businessName: string | null;
+  isBanned: boolean;
+  createdAt: string;
+  purchases: number;
+  listings: number;
+  sales: number;
+  revenue: number;
+}
+
+export interface AdminCategory {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  image: string;
+  isActive: boolean;
+  listingCount: number;
+}
+
+export interface Transaction {
+  id: string;
+  transactionId: string;
+  orderId: string;
+  amount: number;
+  method: string | null;
+  status: 'pending' | 'paid' | 'failed' | 'refunded';
+  createdAt: string;
+  paidAt: string | null;
+  listingTitle: string;
+  buyer: { id: string; name: string };
+  seller: { id: string; name: string };
+}
+
+export interface TransactionsResponse {
+  items: Transaction[];
+  pagination: { page: number; limit: number; total: number; totalPages: number };
+  summary: { paid: number; refunded: number; pending: number };
+}
+
+export interface AdminReview {
+  id: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+  reviewer: { id: string; name: string };
+  seller: { id: string; name: string };
+  listingTitle: string;
+}
