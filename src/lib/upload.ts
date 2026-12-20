@@ -2,7 +2,7 @@
 
 import { apiFetch } from './api-client';
 
-export type UploadPurpose = 'listing' | 'avatar' | 'document';
+export type UploadPurpose = 'listing' | 'avatar' | 'document' | 'category';
 
 export interface UploadResult {
   url: string;

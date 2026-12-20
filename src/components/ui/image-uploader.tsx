@@ -3,7 +3,7 @@
 import { ImagePlus, Loader2, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { notify } from '@/lib/notify';
-import { IMAGE_TYPES, uploadFile, validateFile } from '@/lib/upload';
+import { IMAGE_TYPES, uploadFile, validateFile, type UploadPurpose } from '@/lib/upload';
 import { cn } from '@/lib/utils';
 
 interface ImageUploaderProps {
@@ -11,10 +11,17 @@ interface ImageUploaderProps {
   onChange: (urls: string[]) => void;
   max?: number;
   disabled?: boolean;
+  purpose?: UploadPurpose;
 }
 
 /** Uploads listing photos straight to Cloudinary and keeps their URLs in the form. */
-export function ImageUploader({ value, onChange, max = 6, disabled }: ImageUploaderProps) {
+export function ImageUploader({
+  value,
+  onChange,
+  max = 6,
+  disabled,
+  purpose = 'listing',
+}: ImageUploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState<Record<string, number>>({});
 
@@ -39,7 +46,7 @@ export function ImageUploader({ value, onChange, max = 6, disabled }: ImageUploa
         const key = `${file.name}-${file.size}-${file.lastModified}`;
         setUploading((current) => ({ ...current, [key]: 0 }));
         try {
-          const result = await uploadFile(file, 'listing', (percent) =>
+          const result = await uploadFile(file, purpose, (percent) =>
             setUploading((current) => ({ ...current, [key]: percent })),
           );
           uploaded.push(result.url);
@@ -73,7 +80,7 @@ export function ImageUploader({ value, onChange, max = 6, disabled }: ImageUploa
             className="group relative aspect-square overflow-hidden rounded-xl border border-line bg-subtle"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={url} alt={`Listing image ${index + 1}`} className="size-full object-cover" />
+            <img src={url} alt={`Uploaded image ${index + 1}`} className="size-full object-cover" />
             {index === 0 && (
               <span className="absolute bottom-1.5 left-1.5 rounded-full bg-surface px-2 py-0.5 text-[10px] font-medium text-ink">
                 Cover

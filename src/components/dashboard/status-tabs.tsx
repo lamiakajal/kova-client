@@ -17,7 +17,11 @@ export function StatusTabs({ basePath, current, tabs }: StatusTabsProps) {
           return (
             <li key={tab.value || 'all'} className="shrink-0">
               <Link
-                href={tab.value ? `${basePath}?status=${tab.value}` : basePath}
+                href={
+                  tab.value
+                    ? `${basePath}${basePath.includes('?') ? '&' : '?'}status=${tab.value}`
+                    : basePath
+                }
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors',
