@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { CategoryPillsSection } from '@/components/home/category-pills-section';
 import { CtaSection } from '@/components/home/cta-section';
 import { FeaturedListings } from '@/components/home/featured-listings';
 import { Hero } from '@/components/home/hero';
@@ -19,6 +20,9 @@ export default function HomePage() {
     <>
       <Hero />
       <TrustMarquee />
+      <Suspense fallback={<div aria-hidden="true" className="h-[4.6rem] border-b border-line" />}>
+        <CategoryPillsSection />
+      </Suspense>
 
       <section className="py-20 sm:py-24">
         <Container>
