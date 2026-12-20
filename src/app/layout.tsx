@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Instrument_Serif } from 'next/font/google';
 import { Toaster } from '@/components/feedback/toaster';
 import { BackToTop } from '@/components/layout/back-to-top';
+import { ConciergeWidget } from '@/components/concierge/concierge-widget';
 import { Footer } from '@/components/layout/footer';
 import { FooterGate } from '@/components/layout/footer-gate';
 import { Navbar } from '@/components/layout/navbar';
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Footer />
             </FooterGate>
             <BackToTop />
+            <ConciergeWidget />
             <Toaster />
           </WishlistProvider>
         </ThemeProvider>
