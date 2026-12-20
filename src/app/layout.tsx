@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Instrument_Serif } from 'next/font/google';
+import { Inter, Playfair_Display } from 'next/font/google';
 import { Toaster } from '@/components/feedback/toaster';
 import { BackToTop } from '@/components/layout/back-to-top';
 import { ConciergeWidget } from '@/components/concierge/concierge-widget';
@@ -14,15 +14,16 @@ import './globals.css';
 
 const inter = Inter({
   subsets: ['latin'],
+  weight: ['400', '500', '600'],
   variable: '--font-inter',
   display: 'swap',
 });
 
-const instrumentSerif = Instrument_Serif({
+const playfair = Playfair_Display({
   subsets: ['latin'],
-  weight: '400',
+  weight: ['500', '600'],
   style: ['normal', 'italic'],
-  variable: '--font-instrument-serif',
+  variable: '--font-playfair',
   display: 'swap',
 });
 
@@ -44,18 +45,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F7F7F5' },
-    { media: '(prefers-color-scheme: dark)', color: '#09090B' },
+    { media: '(prefers-color-scheme: light)', color: '#FBF8F4' },
+    { media: '(prefers-color-scheme: dark)', color: '#161210' },
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${instrumentSerif.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${playfair.variable}`}>
       <body className="flex min-h-dvh flex-col antialiased">
         <ThemeProvider>
           <WishlistProvider>
