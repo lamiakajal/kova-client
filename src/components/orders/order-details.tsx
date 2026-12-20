@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Receipt } from 'lucide-react';
 import { ListingImage } from '@/components/listings/listing-image';
 import { StatusBadge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
@@ -53,6 +54,16 @@ export function OrderDetails({ order, viewer }: { order: Order; viewer: OrderVie
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3 border-t border-line pt-5">
+              {(order.paymentStatus === 'paid' || order.paymentStatus === 'refunded') && (
+                <Link
+                  href={`/receipt/${order.id}`}
+                  target="_blank"
+                  className={buttonVariants({ variant: 'secondary', size: 'md' })}
+                >
+                  <Receipt />
+                  Receipt
+                </Link>
+              )}
               {viewer === 'seller' && order.status === 'confirmed' && (
                 <ShipButton orderId={order.id} />
               )}

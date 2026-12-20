@@ -38,7 +38,7 @@ function FooterLinks({
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-line bg-wash">
+    <footer className="mt-24 border-t border-line bg-wash print:hidden">
       <Container className="py-14 lg:py-16">
         <div className="flex flex-col gap-8 border-b border-line pb-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-md">
