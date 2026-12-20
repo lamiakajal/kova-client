@@ -180,7 +180,7 @@ export function ConciergeWidget() {
             exit={{ opacity: 0, scale: 0.9, y: 8 }}
             onClick={() => setOpen(true)}
             aria-label="Open Kova Concierge"
-            className="fixed right-4 bottom-4 z-40 inline-flex h-12 items-center gap-2 rounded-full bg-primary pr-5 pl-4 text-sm font-medium text-primary-fg shadow-[0_8px_30px_rgb(0_0_0/0.18)] transition-colors hover:bg-primary-hover sm:right-6 sm:bottom-6"
+            className="fixed right-4 bottom-4 z-40 inline-flex h-12 items-center gap-2 rounded-full bg-primary pr-5 pl-4 text-sm font-medium text-primary-fg shadow-[0_8px_30px_rgb(0_0_0/0.18)] transition-colors hover:bg-primary-hover sm:right-6 sm:bottom-6 print:hidden"
           >
             <span className="relative inline-flex">
               <Sparkles className="size-[18px]" />
@@ -201,7 +201,7 @@ export function ConciergeWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.18 }}
-            className="fixed inset-x-2 bottom-2 z-[65] flex h-[min(38rem,calc(100dvh-5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_20px_60px_rgb(0_0_0/0.25)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[26rem]"
+            className="fixed inset-x-2 bottom-2 z-[65] flex h-[min(38rem,calc(100dvh-5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_20px_60px_rgb(0_0_0/0.25)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[26rem] print:hidden"
           >
             <header className="flex items-center gap-3 border-b border-line px-4 py-3">
               <span className="inline-flex size-9 items-center justify-center rounded-full bg-accent-soft text-accent">
