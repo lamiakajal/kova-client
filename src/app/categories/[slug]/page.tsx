@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
+import { CategoryPills } from '@/components/categories/category-pills';
 import { ListingGridSkeleton } from '@/components/listings/listing-grid';
 import { ListingsBrowser } from '@/components/listings/listings-browser';
 import { Container } from '@/components/ui/container';
 import { ApiError } from '@/lib/api-error';
-import { getCategory } from '@/lib/data';
+import { getCategories, getCategory } from '@/lib/data';
 import { parseSearchParams } from '@/lib/listing-search';
 import type { Category } from '@/lib/types';
 
@@ -36,12 +37,17 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
 
 export default async function CategoryPage({ params, searchParams }: Props) {
   const { slug } = await params;
-  const category = await loadCategory(slug);
+  const [category, allCategories] = await Promise.all([
+    loadCategory(slug),
+    getCategories().catch(() => []),
+  ]);
   // The category comes from the path, so it is always applied and cannot be overridden.
   const filters = { ...parseSearchParams(await searchParams), category: category.slug };
 
   return (
     <Container className="py-10 sm:py-14">
+      <CategoryPills categories={allCategories} activeSlug={category.slug} className="mb-8" />
+
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
         <Link href="/categories" className="hover:text-ink">
           Categories
