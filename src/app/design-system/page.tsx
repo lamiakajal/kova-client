@@ -20,7 +20,8 @@ const swatches = [
   { name: 'Ink', className: 'bg-ink' },
   { name: 'Muted', className: 'bg-muted' },
   { name: 'Verified', className: 'bg-verified' },
-  { name: 'Verified soft', className: 'bg-verified-soft' },
+  { name: 'Accent', className: 'bg-accent' },
+  { name: 'Badge', className: 'bg-verified-soft' },
 ];
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -54,7 +55,7 @@ export default function DesignSystemPage() {
         </Section>
 
         <Section title="Typography">
-          <p className="font-serif text-5xl text-ink">Instrument Serif for headlines</p>
+          <p className="font-serif text-5xl text-ink">Playfair Display for headlines</p>
           <p className="mt-4 text-lg text-ink">Inter for interface text, pricing and tables.</p>
           <p className="mt-1 text-sm text-muted">Secondary text uses the muted tone.</p>
         </Section>
