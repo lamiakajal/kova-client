@@ -84,3 +84,11 @@ export async function getSellerReviews(sellerId: string, limit = 5) {
   );
   return data;
 }
+
+/** Newest public listings, used to build the sitemap. */
+export async function getRecentListings() {
+  const data = await apiGet<PaginatedListings>('/listings?limit=48&sort=newest', {
+    revalidate: 3600,
+  });
+  return data.items;
+}

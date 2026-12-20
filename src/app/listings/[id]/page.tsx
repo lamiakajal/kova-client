@@ -55,8 +55,35 @@ export default async function ListingDetailsPage({ params }: { params: Params })
     ? `/checkout/${listing.id}`
     : `/login?callbackUrl=${encodeURIComponent(`/listings/${listing.id}`)}`;
 
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: listing.title,
+    description: listing.description,
+    image: listing.images,
+    itemCondition:
+      listing.condition === 'new'
+        ? 'https://schema.org/NewCondition'
+        : listing.condition === 'refurbished'
+          ? 'https://schema.org/RefurbishedCondition'
+          : 'https://schema.org/UsedCondition',
+    offers: {
+      '@type': 'Offer',
+      price: listing.price,
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+    },
+  };
+
   return (
     <Container className="py-8 sm:py-12">
+      <script
+        type="application/ld+json"
+        // "<" is escaped so listing text can never close the script tag.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+        }}
+      />
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
         <Link href="/listings" className="hover:text-ink">
           Listings
