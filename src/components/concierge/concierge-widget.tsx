@@ -304,7 +304,7 @@ export function ConciergeWidget() {
             </div>
 
             <form onSubmit={handleSubmit} className="border-t border-line p-3">
-              <div className="flex items-end gap-2 rounded-2xl border border-line bg-subtle p-1.5 focus-within:border-ink">
+              <div className="flex items-end gap-2 rounded-2xl border border-line bg-subtle p-1.5 focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/20">
                 <label htmlFor="concierge-input" className="sr-only">
                   Message Kova Concierge
                 </label>
@@ -318,7 +318,7 @@ export function ConciergeWidget() {
                   maxLength={1000}
                   autoFocus
                   placeholder="Ask about listings or how Kova works"
-                  className="max-h-28 min-h-9 flex-1 resize-none bg-transparent px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none"
+                  className="max-h-28 min-h-9 flex-1 resize-none bg-transparent px-3 py-2 text-sm text-ink placeholder:text-muted focus-visible:outline-none!"
                 />
                 <button
                   type="submit"

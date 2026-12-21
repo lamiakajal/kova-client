@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { DashboardLink } from '@/config/dashboard-nav';
+import { dashboardLinks, type DashboardLink } from '@/config/dashboard-nav';
 import { cn } from '@/lib/utils';
 
 function isActive(pathname: string, href: string, links: DashboardLink[]) {
@@ -14,8 +14,16 @@ function isActive(pathname: string, href: string, links: DashboardLink[]) {
   return pathname.startsWith(`${href}/`) && !betterMatch;
 }
 
-export function DashboardNav({ links }: { links: DashboardLink[] }) {
+export function DashboardNav({
+  role,
+  sellerStatus,
+}: {
+  role: string;
+  sellerStatus?: string | null;
+}) {
   const pathname = usePathname();
+  // Built here because icon components cannot cross the server/client boundary.
+  const links = dashboardLinks(role, sellerStatus);
 
   return (
     <nav aria-label="Dashboard">
