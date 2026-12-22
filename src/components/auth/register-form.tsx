@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { authClient } from '@/lib/auth-client';
 import { notify } from '@/lib/notify';
 import { dashboardPathFor } from '@/lib/roles';
+import { IMAGE_TYPES, uploadFile, validateFile } from '@/lib/upload';
 import { cn } from '@/lib/utils';
 import { passwordRules, registerSchema, type RegisterValues } from '@/lib/validators/auth';
 import { Field } from './field';
@@ -37,6 +38,7 @@ export function RegisterForm({
 }) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
+  const [photo, setPhoto] = useState<File | null>(null);
   const {
     register,
     handleSubmit,
@@ -63,14 +65,27 @@ export function RegisterForm({
       businessName: isSeller ? values.businessName : undefined,
       businessDescription: isSeller ? values.businessDescription : undefined,
     });
-    setSubmitting(false);
-
     if (error || !data) {
+      setSubmitting(false);
       notify.error('Unable to create your account', {
         description: error?.message ?? 'Please review your details and try again.',
       });
       return;
     }
+
+    // Uploads need a signed-in user, so the photo is saved right after sign up.
+    if (photo) {
+      try {
+        const { url } = await uploadFile(photo, 'avatar');
+        const update = await authClient.updateUser({ image: url });
+        if (update.error) throw new Error(update.error.message);
+      } catch {
+        notify.error('Your photo was not saved', {
+          description: 'You can add it from your profile settings.',
+        });
+      }
+    }
+    setSubmitting(false);
 
     notify.success('Account created', {
       description: isSeller
@@ -137,6 +152,24 @@ export function RegisterForm({
           placeholder="you@example.com"
           aria-invalid={!!errors.email}
           {...register('email')}
+        />
+      </Field>
+
+      <Field label="Profile photo" htmlFor="photo" hint="JPG, PNG or WebP, up to 5 MB.">
+        <Input
+          id="photo"
+          type="file"
+          accept={IMAGE_TYPES.join(',')}
+          className="py-2"
+          onChange={(event) => {
+            const file = event.target.files?.[0] ?? null;
+            const problem = file ? validateFile(file, IMAGE_TYPES) : null;
+            if (problem) {
+              notify.error(problem);
+              event.target.value = '';
+            }
+            setPhoto(problem ? null : file);
+          }}
         />
       </Field>
 
