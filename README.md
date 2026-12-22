@@ -43,7 +43,17 @@ Use these to explore every role on the live site.
 | Seller | kova-seller@example.com | Kova-seller123 |
 | User   | kova-user@example.com   | Kova-user123   |
 
-Payments run in Stripe **test mode**. Pay with card `4242 4242 4242 4242`, any future expiry date and any CVC.
+## Test payment (Stripe test mode)
+
+Payments run in Stripe **test mode**, so no real money is charged. At checkout, use:
+
+| Field         | Value                                   |
+| ------------- | --------------------------------------- |
+| Card number   | `4242 4242 4242 4242`                   |
+| Expiry        | Any future date, for example `12 / 28`  |
+| CVC           | `123`                                   |
+| Name on card  | Any name, for example `Kova Demo Buyer` |
+| Country / ZIP | Any value                               |
 
 ## Key features
 
@@ -190,8 +200,8 @@ Only variables that start with `NEXT_PUBLIC_` are exposed to the browser. To cre
 ## Testing status
 
 - Server: automated test suite (85 tests) passing
-- Client: type check, lint and format checks passing in CI
-- Manual testing of every role flow (register, seller approval, listing, purchase, delivery, review, receipt, admin tools) is done on the live site
+- Client and server: type check, lint and format checks passing in GitHub Actions on `main`
+- Manually verified on the live production deployment: registration and login for all roles, Cloudinary photo uploads, seller and admin dashboards with Recharts analytics, Stripe Checkout with the signed webhook (orders become `Confirmed` and `Paid`), and the Kova Concierge AI returning real listings
 
 ## Development approach
 
