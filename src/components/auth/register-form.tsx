@@ -8,6 +8,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { authClient } from '@/lib/auth-client';
+import { showSuccess } from '@/components/feedback/success-modal';
 import { notify } from '@/lib/notify';
 import { dashboardPathFor } from '@/lib/roles';
 import { IMAGE_TYPES, uploadFile, validateFile } from '@/lib/upload';
@@ -87,11 +88,14 @@ export function RegisterForm({
     }
     setSubmitting(false);
 
-    notify.success('Account created', {
-      description: isSeller
-        ? 'Your seller application is pending admin approval.'
-        : 'Welcome to Kova.',
-    });
+    if (isSeller) {
+      showSuccess({
+        title: 'Seller application submitted',
+        message: 'Your account is created. An administrator will review your application soon.',
+      });
+    } else {
+      notify.success('Account created', { description: 'Welcome to Kova.' });
+    }
     router.replace(dashboardPathFor(isSeller ? 'seller' : 'user'));
     router.refresh();
   }

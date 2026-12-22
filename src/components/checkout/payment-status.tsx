@@ -4,6 +4,7 @@ import { CheckCircle2, Clock, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { buttonVariants } from '@/components/ui/button';
+import { showSuccess } from '@/components/feedback/success-modal';
 import { apiFetch } from '@/lib/api-client';
 
 type Phase = 'checking' | 'paid' | 'pending';
@@ -26,6 +27,12 @@ export function PaymentStatus({ orderId, ordersHref }: { orderId: string; orders
         if (cancelled) return;
         if (result.paymentStatus === 'paid') {
           setPhase('paid');
+          showSuccess({
+            title: 'Payment successful',
+            message: 'Your order is confirmed and the seller has been notified.',
+            ctaLabel: 'View order',
+            href: `${ordersHref}/${orderId}`,
+          });
           return;
         }
       } catch {
@@ -44,7 +51,7 @@ export function PaymentStatus({ orderId, ordersHref }: { orderId: string; orders
     return () => {
       cancelled = true;
     };
-  }, [orderId]);
+  }, [orderId, ordersHref]);
 
   if (phase === 'checking') {
     return (
