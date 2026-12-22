@@ -12,6 +12,7 @@ import { DocumentUploader } from '@/components/ui/document-uploader';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { apiFetch } from '@/lib/api-client';
+import { showSuccess } from '@/components/feedback/success-modal';
 import { notify } from '@/lib/notify';
 import type { UploadResult } from '@/lib/upload';
 
@@ -52,8 +53,9 @@ export function BecomeSellerForm() {
           document: { publicId: document.publicId, format: document.format },
         },
       });
-      notify.success('Application submitted', {
-        description: 'An administrator will review it shortly.',
+      showSuccess({
+        title: 'Application submitted',
+        message: 'An administrator will review it shortly. You will be notified of the decision.',
       });
       router.refresh();
     } catch (error) {

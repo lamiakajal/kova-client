@@ -6,7 +6,7 @@ import { SectionHeading } from './section-heading';
 
 /** Real buyer reviews. Renders nothing until there are some worth showing. */
 export async function Testimonials() {
-  const items = await getTestimonials(6).catch(() => []);
+  const items = await getTestimonials(6, { patient: true }).catch(() => []);
   if (items.length === 0) return null;
 
   return (

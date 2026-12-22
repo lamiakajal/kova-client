@@ -7,17 +7,49 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api/v1
 interface FetchOptions {
   /** Seconds to cache the response. Omit to always fetch fresh data. */
   revalidate?: number;
+  /**
+   * Keep retrying for up to about 50 seconds. The free-tier API sleeps when idle and needs about a
+   * minute to wake, so pages that stream behind a skeleton wait instead of showing an error.
+   */
+  patient?: boolean;
+}
+
+const WAKE_BUDGET_MS = 50_000;
+const QUICK_BUDGET_MS = 6_000;
+const RETRY_DELAY_MS = 2_000;
+const RETRYABLE_STATUSES = new Set([502, 503, 504]);
+
+/** GET with retries for a sleeping server (network errors, 502, 503 and 504). */
+async function fetchWithRetry(url: string, init: RequestInit, budgetMs: number) {
+  const deadline = Date.now() + budgetMs;
+  let lastResponse: Response | undefined;
+
+  for (;;) {
+    try {
+      const timeout = Math.max(deadline - Date.now(), 1_000);
+      const response = await fetch(url, { ...init, signal: AbortSignal.timeout(timeout) });
+      if (!RETRYABLE_STATUSES.has(response.status)) return response;
+      lastResponse = response;
+    } catch {
+      // Network error or timeout: try again while there is time left.
+    }
+
+    if (deadline - Date.now() < RETRY_DELAY_MS + 500) return lastResponse;
+    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+  }
 }
 
 /** Server-side GET against the public Kova API. */
-async function apiGet<T>(path: string, { revalidate }: FetchOptions = {}): Promise<T> {
-  let response: Response;
-  try {
-    response = await fetch(`${API_URL}${path}`, {
+async function apiGet<T>(path: string, { revalidate, patient }: FetchOptions = {}): Promise<T> {
+  const response = await fetchWithRetry(
+    `${API_URL}${path}`,
+    {
       headers: { Accept: 'application/json' },
       ...(revalidate ? { next: { revalidate } } : { cache: 'no-store' as const }),
-    });
-  } catch {
+    },
+    patient ? WAKE_BUDGET_MS : QUICK_BUDGET_MS,
+  );
+  if (!response) {
     throw new ApiError(503, 'The marketplace is temporarily unavailable.');
   }
 
@@ -34,15 +66,16 @@ async function apiGet<T>(path: string, { revalidate }: FetchOptions = {}): Promi
   return payload.data as T;
 }
 
-export async function getFeaturedListings(limit = 8) {
+export async function getFeaturedListings(limit = 8, { patient }: { patient?: boolean } = {}) {
   const data = await apiGet<{ items: Listing[] }>(`/listings/featured?limit=${limit}`, {
     revalidate: 30,
+    patient,
   });
   return data.items;
 }
 
-export async function getCategories() {
-  const data = await apiGet<{ items: Category[] }>('/categories', { revalidate: 60 });
+export async function getCategories({ patient }: { patient?: boolean } = {}) {
+  const data = await apiGet<{ items: Category[] }>('/categories', { revalidate: 60, patient });
   return data.items;
 }
 
@@ -70,9 +103,10 @@ export function getListing(id: string) {
   return apiGet<Listing>(`/listings/${encodeURIComponent(id)}`);
 }
 
-export async function getTestimonials(limit = 6) {
+export async function getTestimonials(limit = 6, { patient }: { patient?: boolean } = {}) {
   const data = await apiGet<{ items: PublicReview[] }>(`/reviews/testimonials?limit=${limit}`, {
     revalidate: 120,
+    patient,
   });
   return data.items;
 }

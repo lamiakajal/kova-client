@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { apiFetch } from '@/lib/api-client';
+import { showSuccess } from '@/components/feedback/success-modal';
 import { notify } from '@/lib/notify';
 
 const schema = z.object({
@@ -45,6 +46,10 @@ export function ContactForm({
       await apiFetch('/contact', { method: 'POST', auth: false, body: values });
       setSent(true);
       reset();
+      showSuccess({
+        title: 'Message sent',
+        message: 'Thanks for reaching out. We will get back to you by email soon.',
+      });
     } catch (error) {
       notify.error('Could not send your message', {
         description: error instanceof Error ? error.message : undefined,

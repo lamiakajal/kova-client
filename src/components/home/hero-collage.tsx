@@ -17,6 +17,12 @@ const photo = (name: string, label: string): Photo => ({ src: `/images/hero/${na
 const tech = photo('modern-tech', 'Headphones & Smartwatch');
 const laptop = photo('modern-laptop', 'Ultrabook & Keyboard');
 const essentials = photo('modern-essentials', 'Smartphone, Earbuds & Sneaker');
+const vr = photo('modern-vr-headset', 'VR Headset');
+const speaker = photo('modern-audio-speaker', 'Wireless Speaker');
+const drone = photo('modern-drone', 'Camera Drone');
+const console_ = photo('modern-handheld-console', 'Handheld Console');
+const glasses = photo('modern-smart-glasses', 'Smart Glasses');
+const actionCam = photo('modern-action-cam', 'Action Camera');
 const furniture = photo('vintage-furniture', 'Walnut Lounge Chair');
 const audio = photo('vintage-audio', 'Turntable & Headphones');
 const camera = photo('vintage-camera', 'Film SLR Camera');
@@ -26,16 +32,21 @@ const fashion = photo('vintage-fashion', 'Trench Coat & Boots');
 
 /** Photos for each of the three slots. "All" mixes both collections. */
 const sets: Record<Mode, [Photo[], Photo[], Photo[]]> = {
-  modern: [[tech], [laptop], [essentials]],
+  modern: [
+    [vr, speaker, tech],
+    [drone, console_, laptop],
+    [glasses, actionCam, essentials],
+  ],
   vintage: [
     [furniture, audio],
     [camera, books],
     [watch, fashion],
   ],
+  // Modern gadgets lead, then each slot alternates vintage, modern, vintage and loops.
   all: [
-    [tech, furniture, audio],
-    [laptop, camera, books],
-    [essentials, watch, fashion],
+    [vr, furniture, speaker, audio],
+    [drone, camera, console_, books],
+    [glasses, watch, actionCam, fashion],
   ],
 };
 

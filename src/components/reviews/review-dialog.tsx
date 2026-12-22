@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { apiFetch } from '@/lib/api-client';
+import { showSuccess } from '@/components/feedback/success-modal';
 import { notify } from '@/lib/notify';
 import { cn } from '@/lib/utils';
 
@@ -55,8 +56,9 @@ export function ReviewDialog({ orderId, sellerName }: { orderId: string; sellerN
 
     try {
       await apiFetch('/reviews', { method: 'POST', body: { orderId, rating, comment } });
-      notify.success('Thanks for your review', {
-        description: 'It helps other buyers shop with confidence.',
+      showSuccess({
+        title: 'Thanks for your review',
+        message: 'It helps other buyers shop with confidence.',
       });
       setOpen(false);
       router.refresh();
