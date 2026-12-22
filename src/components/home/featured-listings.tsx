@@ -1,5 +1,6 @@
 import { PackageOpen, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
+import { MoreListings } from './more-listings';
 import { ListingGrid } from '@/components/listings/listing-grid';
 import { buttonVariants } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -33,5 +34,10 @@ export async function FeaturedListings() {
     );
   }
 
-  return <ListingGrid listings={listings} />;
+  return (
+    <>
+      <ListingGrid listings={listings} />
+      <MoreListings excludeIds={listings.map((listing) => listing.id)} />
+    </>
+  );
 }
