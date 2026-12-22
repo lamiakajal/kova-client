@@ -5,7 +5,7 @@
  * Reads ADMIN_NAME, ADMIN_EMAIL and ADMIN_PASSWORD from .env.local.
  */
 import { auth } from '../src/lib/auth';
-import { db, mongoClient } from '../src/lib/mongodb';
+import { closeMongo, db } from '../src/lib/mongodb';
 
 async function main() {
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
@@ -41,4 +41,4 @@ main()
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;
   })
-  .finally(() => mongoClient.close());
+  .finally(() => closeMongo());
