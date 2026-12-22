@@ -1,7 +1,6 @@
 import { headers } from 'next/headers';
 import { ApiError } from './api-error';
 import { auth } from './auth';
-import { withDbRetry } from './mongodb';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api/v1';
 
@@ -11,7 +10,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api/v1
  */
 export async function serverApiGet<T>(path: string): Promise<T> {
   const requestHeaders = await headers();
-  const { token } = await withDbRetry(() => auth.api.getToken({ headers: requestHeaders }));
+  const { token } = await auth.api.getToken({ headers: requestHeaders });
 
   let response: Response;
   try {

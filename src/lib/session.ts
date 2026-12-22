@@ -2,13 +2,11 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
 import { auth } from './auth';
-import { withDbRetry } from './mongodb';
 import { dashboardPathFor, type Role } from './roles';
 
 /** Reads the session from the request cookies once per render. */
 export const getSession = cache(async () => {
-  const requestHeaders = await headers();
-  return withDbRetry(() => auth.api.getSession({ headers: requestHeaders }));
+  return auth.api.getSession({ headers: await headers() });
 });
 
 export async function requireSession() {
