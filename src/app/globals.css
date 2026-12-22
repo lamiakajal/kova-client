@@ -7,33 +7,36 @@
  * Light mode is the default. Dark mode is activated by the `dark` class on <html>.
  * ----------------------------------------------------------------------- */
 :root {
-  --canvas: #fbf8f4;
+  --canvas: #faf7f2;
   --surface: #ffffff;
-  --subtle: #f3ece3;
-  --line: #e6dbd0;
-  --ink: #261c18;
-  --muted: #6b5b53;
+  --subtle: #f0e7dc;
+  --line: #e8dcd1;
+  --ink: #261d19;
+  --muted: #74645b;
 
-  --primary: #261c18;
-  --primary-hover: #3a2d27;
-  --primary-fg: #fbf8f4;
+  --primary: #261d19;
+  --primary-hover: #b4502f;
+  --primary-fg: #ffffff;
 
   /* Brand terracotta. Use for fills, icons and large display text. */
-  --accent: #c45c3e;
+  --accent: #c9684b;
   --accent-soft: rgba(196, 92, 62, 0.12);
   /* Deeper shades that keep small text and white-on-colour labels above 4.5:1. */
   --accent-text: #a94a2c;
   --accent-solid: #b4502f;
   --accent-solid-fg: #ffffff;
 
-  --badge-bg: #f4e2db;
+  --badge-bg: #f6ece7;
   --badge-fg: #9f4329;
   --verified: var(--badge-fg);
   --verified-soft: var(--badge-bg);
 
   --mark-dot: #c45c3e;
   --mark-ribbon: #e8825f;
-  --wash: #f3ece3;
+  --wash: #f6ece7;
+  --beige: #eae0d6;
+  --peach: #ebc9b9;
+  --rose-soft: #f6ece7;
   --cta-bg: #261c18;
   --cta-fg: #fbf8f4;
   --cta-glow: #c45c3e;
@@ -58,31 +61,34 @@
 }
 
 .dark {
-  --canvas: #161210;
-  --surface: #211b18;
-  --subtle: #2b231f;
-  --line: #3b312b;
-  --ink: #f5efea;
-  --muted: #b8a89e;
+  --canvas: #1c1715;
+  --surface: #29211e;
+  --subtle: #3a2d28;
+  --line: #493832;
+  --ink: #f6ece7;
+  --muted: #c5b2a8;
 
-  --primary: #e07a5f;
-  --primary-hover: #e88d75;
-  --primary-fg: #161210;
+  --primary: #e58a70;
+  --primary-hover: #ec9d86;
+  --primary-fg: #1c1715;
 
-  --accent: #e07a5f;
+  --accent: #e58a70;
   --accent-soft: rgba(224, 122, 95, 0.16);
-  --accent-text: #e07a5f;
-  --accent-solid: #e07a5f;
-  --accent-solid-fg: #161210;
+  --accent-text: #e58a70;
+  --accent-solid: #e58a70;
+  --accent-solid-fg: #1c1715;
 
   --badge-bg: #352620;
   --badge-fg: #f09b84;
 
   --mark-dot: #e07a5f;
   --mark-ribbon: #b8472b;
-  --wash: #1b1613;
-  --cta-bg: #2b231f;
-  --cta-fg: #f5efea;
+  --wash: #231c19;
+  --beige: #3a2d28;
+  --peach: #75483d;
+  --rose-soft: #3a2d28;
+  --cta-bg: #29211e;
+  --cta-fg: #f6ece7;
   --cta-glow: #e07a5f;
 
   --success: #4ade80;
@@ -124,6 +130,9 @@
   --color-mark-dot: var(--mark-dot);
   --color-mark-ribbon: var(--mark-ribbon);
   --color-wash: var(--wash);
+  --color-beige: var(--beige);
+  --color-peach: var(--peach);
+  --color-rose-soft: var(--rose-soft);
   --color-cta-bg: var(--cta-bg);
   --color-cta-fg: var(--cta-fg);
   --color-cta-glow: var(--cta-glow);
