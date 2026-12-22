@@ -1,8 +1,10 @@
+import { attachDatabasePool } from '@vercel/functions';
 import { MongoClient } from 'mongodb';
 
 interface MongoGlobal {
   kovaMongoClient?: MongoClient;
   kovaMongoClosing?: boolean;
+  kovaMongoReconnecting?: boolean;
 }
 
 // One client per server instance, kept on globalThis in every environment so that hot reloads,
@@ -16,9 +18,10 @@ function createClient() {
   }
 
   const client = new MongoClient(uri, {
-    maxPoolSize: 10,
+    maxPoolSize: 5,
     minPoolSize: 0,
-    maxIdleTimeMS: 60_000,
+    // Short idle time: sockets left open while a function is suspended go stale.
+    maxIdleTimeMS: 5_000,
     serverSelectionTimeoutMS: 10_000,
     connectTimeoutMS: 10_000,
     retryWrites: true,
@@ -27,11 +30,20 @@ function createClient() {
   // If the topology is ever closed without us asking for it, reconnect instead of leaving
   // every later request failing with MongoTopologyClosedError.
   client.on('topologyClosed', () => {
-    if (globalForMongo.kovaMongoClosing) return;
-    client.connect().catch((error: unknown) => {
-      console.error('[mongodb] reconnect failed', error);
-    });
+    if (globalForMongo.kovaMongoClosing || globalForMongo.kovaMongoReconnecting) return;
+    globalForMongo.kovaMongoReconnecting = true;
+    client
+      .connect()
+      .catch((error: unknown) => {
+        console.error('[mongodb] reconnect failed', error);
+      })
+      .finally(() => {
+        globalForMongo.kovaMongoReconnecting = false;
+      });
   });
+
+  // On Vercel, closes idle connections before the function is suspended (no-op elsewhere).
+  attachDatabasePool(client);
 
   return client;
 }
