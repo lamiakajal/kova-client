@@ -6,6 +6,8 @@ import { FeaturedListings } from '@/components/home/featured-listings';
 import { Hero } from '@/components/home/hero';
 import { HowItWorks } from '@/components/home/how-it-works';
 import { TrustMarquee } from '@/components/home/trust-marquee';
+import { Faq } from '@/components/home/faq';
+import { ShopByCondition } from '@/components/home/shop-by-condition';
 import { PopularCategories } from '@/components/home/popular-categories';
 import { SectionHeading } from '@/components/home/section-heading';
 import { Testimonials } from '@/components/home/testimonials';
@@ -14,6 +16,8 @@ import { ListingGridSkeleton } from '@/components/listings/listing-grid';
 import { buttonVariants } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
 import { Skeleton } from '@/components/ui/skeleton';
+
+export const maxDuration = 60;
 
 export default function HomePage() {
   return (
@@ -46,6 +50,7 @@ export default function HomePage() {
       </section>
 
       <HowItWorks />
+      <ShopByCondition />
 
       <section className="py-20 sm:py-24">
         <Container>
@@ -80,6 +85,7 @@ export default function HomePage() {
       <Suspense fallback={null}>
         <Testimonials />
       </Suspense>
+      <Faq />
       <CtaSection />
     </>
   );

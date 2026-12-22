@@ -3,7 +3,7 @@ import { Reveal } from '@/components/ui/reveal';
 import { getCategories } from '@/lib/data';
 
 export async function PopularCategories() {
-  const categories = await getCategories().catch(() => []);
+  const categories = await getCategories({ patient: true }).catch(() => []);
   const popular = [...categories].sort((a, b) => b.listingCount - a.listingCount).slice(0, 8);
 
   if (popular.length === 0) return null;

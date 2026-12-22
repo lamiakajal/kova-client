@@ -3,7 +3,7 @@ import { Container } from '@/components/ui/container';
 import { getCategories } from '@/lib/data';
 
 export async function CategoryPillsSection() {
-  const categories = await getCategories().catch(() => []);
+  const categories = await getCategories({ patient: true }).catch(() => []);
   if (categories.length === 0) return null;
 
   return (
