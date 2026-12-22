@@ -23,12 +23,12 @@ API lives in [kova-server](https://github.com/lamiakajal/kova-server).
 
 ## Live demo
 
-| Service           | URL                                              |
-| ----------------- | ------------------------------------------------ |
-| Website (Vercel)  | https://kova-lamiakajal-client.vercel.app        |
-| API (Render)      | https://kova-server-duqn.onrender.com/api/v1     |
-| Client repository | https://github.com/lamiakajal/kova-client        |
-| Server repository | https://github.com/lamiakajal/kova-server        |
+| Service           | URL                                          |
+| ----------------- | -------------------------------------------- |
+| Website (Vercel)  | https://kova-lamiakajal-client.vercel.app    |
+| API (Render)      | https://kova-server-duqn.onrender.com/api/v1 |
+| Client repository | https://github.com/lamiakajal/kova-client    |
+| Server repository | https://github.com/lamiakajal/kova-server    |
 
 > **Render free tier:** the API sleeps after about 15 minutes without traffic and can take
 > around a minute to wake up. If the first request is slow, wait a moment and refresh.
@@ -48,67 +48,75 @@ Payments run in Stripe **test mode**. Pay with card `4242 4242 4242 4242`, any f
 ## Key features
 
 **Authentication and roles**
+
 - Better Auth with the MongoDB adapter, plus JWT verification on the API through a JWKS endpoint
 - Three roles (User, Seller, Admin) with protected routes, and a pending state for new sellers
 
 **Marketplace and search**
+
 - Browse listings with search, category, price, condition and location filters, sorting and pagination
 - Editorial home page with an arch and stacked bento hero, an All / Modern / Vintage switcher and an animated brand emblem
 - Category pages, featured listings, light and dark themes
 
 **Seller flow**
+
 - Seller applications with document upload, admin approval, listing creation and editing
 - Signed direct uploads to Cloudinary
 
 **Orders and payments**
+
 - Stripe Checkout, signed webhooks and server-side payment verification
 - Order timeline from paid to shipped to delivered, and printable receipts at `/receipt/[id]`
 
 **Reviews and community**
+
 - One review per delivered order, with reviewer names masked publicly
 - Wishlist, in-app notifications and home page testimonials
 
 **Kova Concierge**
+
 - Chat widget powered by Google Gemini with tool calling, grounded in real listings so it never invents items
 
 **Dashboards**
+
 - Buyer, seller and admin dashboards with Recharts analytics
 - Admin moderation of sellers and listings, user and category management, transactions, reviews and a contact message inbox
 
 **Marketing, SEO and accessibility**
+
 - About, Contact, Terms, Privacy and Become a Seller pages
 - Sitemap, robots rules, social preview image and product structured data
 - Skip link, keyboard support and reduced motion support
 
 ## Tech stack
 
-| Area           | Technology                           |
-| -------------- | ------------------------------------ |
-| Framework      | Next.js (App Router), React          |
-| Language       | TypeScript (strict)                  |
-| Styling        | Tailwind CSS, shadcn/ui, next-themes |
-| Motion         | Motion                               |
-| Authentication | Better Auth with the MongoDB adapter |
-| Data viz       | Recharts                             |
+| Area           | Technology                                                                            |
+| -------------- | ------------------------------------------------------------------------------------- |
+| Framework      | Next.js (App Router), React                                                           |
+| Language       | TypeScript (strict)                                                                   |
+| Styling        | Tailwind CSS, shadcn/ui, next-themes                                                  |
+| Motion         | Motion                                                                                |
+| Authentication | Better Auth with the MongoDB adapter                                                  |
+| Data viz       | Recharts                                                                              |
 | Backend        | Express API ([kova-server](https://github.com/lamiakajal/kova-server)), MongoDB Atlas |
-| Payments       | Stripe Checkout                      |
-| Media          | Cloudinary                           |
-| AI             | Google Gemini                        |
-| Hosting        | Vercel (client), Render (server)     |
+| Payments       | Stripe Checkout                                                                       |
+| Media          | Cloudinary                                                                            |
+| AI             | Google Gemini                                                                         |
+| Hosting        | Vercel (client), Render (server)                                                      |
 
 ## Screenshots
 
-| Home (light)                  | Home (dark)                  |
-| ----------------------------- | ---------------------------- |
-| _Screenshot coming soon_      | _Screenshot coming soon_     |
+| Home (light)             | Home (dark)              |
+| ------------------------ | ------------------------ |
+| _Screenshot coming soon_ | _Screenshot coming soon_ |
 
-| Listing details               | Checkout and receipt         |
-| ----------------------------- | ---------------------------- |
-| _Screenshot coming soon_      | _Screenshot coming soon_     |
+| Listing details          | Checkout and receipt     |
+| ------------------------ | ------------------------ |
+| _Screenshot coming soon_ | _Screenshot coming soon_ |
 
-| Seller dashboard              | Admin dashboard              |
-| ----------------------------- | ---------------------------- |
-| _Screenshot coming soon_      | _Screenshot coming soon_     |
+| Seller dashboard         | Admin dashboard          |
+| ------------------------ | ------------------------ |
+| _Screenshot coming soon_ | _Screenshot coming soon_ |
 
 <!-- Replace each placeholder with: ![Alt text](docs/screenshots/file-name.png) -->
 
@@ -142,17 +150,17 @@ The app runs on `http://localhost:3000`.
 
 Fill `.env.local` with your own values. Never commit real secrets.
 
-| Variable                             | Description                              |
-| ------------------------------------ | ---------------------------------------- |
-| `NEXT_PUBLIC_APP_URL`                | Public URL of this app                   |
-| `NEXT_PUBLIC_API_URL`                | Base URL of the Kova API (ends in `/api/v1`) |
-| `BETTER_AUTH_SECRET`                 | Long random secret (server-side only)    |
-| `BETTER_AUTH_URL`                    | Base URL used by Better Auth             |
-| `MONGODB_URI`, `MONGODB_DB_NAME`     | MongoDB connection for the auth adapter  |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional Google sign-in            |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key (test mode)       |
-| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`  | Cloudinary cloud name                    |
-| `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Used only by `npm run seed:admin` |
+| Variable                                      | Description                                  |
+| --------------------------------------------- | -------------------------------------------- |
+| `NEXT_PUBLIC_APP_URL`                         | Public URL of this app                       |
+| `NEXT_PUBLIC_API_URL`                         | Base URL of the Kova API (ends in `/api/v1`) |
+| `BETTER_AUTH_SECRET`                          | Long random secret (server-side only)        |
+| `BETTER_AUTH_URL`                             | Base URL used by Better Auth                 |
+| `MONGODB_URI`, `MONGODB_DB_NAME`              | MongoDB connection for the auth adapter      |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`    | Optional Google sign-in                      |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`          | Stripe publishable key (test mode)           |
+| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`           | Cloudinary cloud name                        |
+| `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Used only by `npm run seed:admin`            |
 
 Only variables that start with `NEXT_PUBLIC_` are exposed to the browser. To create the first admin, set the three
 `ADMIN_*` values and run `npm run seed:admin`.
