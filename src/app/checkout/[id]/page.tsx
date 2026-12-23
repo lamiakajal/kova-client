@@ -29,7 +29,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ id: s
   if (listing.seller?.id === session.user.id) redirect(`/listings/${id}`);
 
   return (
-    <Container className="py-8 sm:py-12">
+    <Container className="max-w-6xl py-8 sm:py-12">
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
         <Link href={`/listings/${listing.id}`} className="hover:text-ink">
           &larr; Back to listing
