@@ -16,6 +16,17 @@ export const auth = betterAuth({
   database: mongodbAdapter(db, { client: mongoClient }),
   trustedOrigins: [baseURL],
 
+  // Google sign-in is only switched on when its credentials are set.
+  socialProviders:
+    process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+      ? {
+          google: {
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+          },
+        }
+      : undefined,
+
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 6,
