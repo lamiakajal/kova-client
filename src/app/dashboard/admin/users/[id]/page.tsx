@@ -6,11 +6,12 @@ import { Avatar } from '@/components/layout/user-menu';
 import { OrdersTable } from '@/components/orders/orders-table';
 import { Badge, StatusBadge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
+import { Table, Td, Th, THead, Tr } from '@/components/ui/table';
 import { ApiError } from '@/lib/api-error';
 import { serverApiGet } from '@/lib/api-server';
-import { formatDate } from '@/lib/format';
+import { formatDate, formatPrice } from '@/lib/format';
 import { requireRole } from '@/lib/session';
-import type { Order } from '@/lib/types';
+import type { Listing, Order } from '@/lib/types';
 
 export const metadata: Metadata = { title: 'Account details' };
 
@@ -44,6 +45,14 @@ export default async function AccountDetailsPage({ params }: { params: Promise<{
     },
   );
   const { user } = data;
+  const sellerListings =
+    user.role === 'seller'
+      ? await serverApiGet<{ items: Listing[] }>(
+          `/admin/listings?sellerId=${encodeURIComponent(id)}&limit=50`,
+        )
+          .then((result) => result.items)
+          .catch(() => [])
+      : [];
 
   return (
     <div>
@@ -109,6 +118,48 @@ export default async function AccountDetailsPage({ params }: { params: Promise<{
           />
         )}
       </section>
+
+      {user.role === 'seller' && (
+        <section className="mt-10">
+          <h2 className="mb-4 text-lg font-semibold text-ink">Listings</h2>
+          {sellerListings.length === 0 ? (
+            <p className="rounded-2xl border border-dashed border-line p-6 text-sm text-muted">
+              No listings yet.
+            </p>
+          ) : (
+            <Table>
+              <THead>
+                <Tr>
+                  <Th>Listing</Th>
+                  <Th>Price</Th>
+                  <Th>Status</Th>
+                  <Th>Views</Th>
+                  <Th>Created</Th>
+                </Tr>
+              </THead>
+              <tbody>
+                {sellerListings.map((listing) => (
+                  <Tr key={listing.id}>
+                    <Td className="max-w-64 truncate font-medium">
+                      <Link href={`/listings/${listing.id}`} className="hover:underline">
+                        {listing.title}
+                      </Link>
+                    </Td>
+                    <Td className="whitespace-nowrap">{formatPrice(listing.price)}</Td>
+                    <Td>
+                      <StatusBadge status={listing.status} />
+                    </Td>
+                    <Td>{listing.views}</Td>
+                    <Td className="whitespace-nowrap text-muted">
+                      {formatDate(listing.createdAt)}
+                    </Td>
+                  </Tr>
+                ))}
+              </tbody>
+            </Table>
+          )}
+        </section>
+      )}
 
       {user.role === 'seller' && (
         <section className="mt-10">
