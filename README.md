@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/banner.svg" alt="Kova: pre-owned, perfectly placed" width="100%" />
+<img src="docs/media/banner.jpg" alt="Kova: pre-owned, perfectly placed" width="100%" />
 
 # Kova
 
@@ -58,13 +58,39 @@ Payments run in Stripe **test mode**, so no real money moves.
 
 ## Visual showcase
 
-### Device mockups
+> [!IMPORTANT]
+> **Concept art and the demo animation are AI-generated design mockups.** They show the intended look and feel.
+> Figures such as revenue or customer counts in them are illustrative, not real data. The **Live screenshots**
+> section holds real captures of the running app.
+
+### Concept art
 
 <p align="center">
-  <img src="docs/media/mockup-devices.png" alt="Kova on desktop and mobile" width="100%" />
+  <img src="docs/media/mockups/multi-device.jpg" alt="Concept mockup of Kova on laptop, tablet and phone" width="100%" />
 </p>
 
-### Screenshots
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/media/mockups/ai-concierge.jpg" alt="Concept mockup of the Kova Concierge chat on a laptop" width="100%" /><br /><sub><b>Kova Concierge</b>: an AI assistant that recommends real listings</sub></td>
+    <td width="50%" valign="top"><img src="docs/media/mockups/admin-dashboard.jpg" alt="Concept mockup of the admin dashboard on a laptop" width="100%" /><br /><sub><b>Admin dashboard</b>: analytics, orders and moderation</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/media/mockups/mobile-trio.jpg" alt="Concept mockup of Kova on three phones" width="100%" />
+</p>
+
+<p align="center">
+  <img src="docs/media/mockups/auth-light-dark.jpg" alt="Concept mockup of the sign-in screen in light and dark mode" width="100%" />
+</p>
+
+### Demo animation
+
+<p align="center">
+  <img src="docs/media/demo.gif" alt="Animated concept walkthrough of Kova" width="80%" />
+</p>
+
+### Live screenshots
 
 <table>
   <tr>
@@ -85,13 +111,18 @@ Payments run in Stripe **test mode**, so no real money moves.
   </tr>
 </table>
 
-### Demo walkthrough
+> Adding your own captures is covered in [`docs/media/README.md`](docs/media/README.md).
 
-<p align="center">
-  <img src="docs/media/demo.gif" alt="Kova demo walkthrough" width="80%" />
-</p>
+## Highlights
 
-> Replacing the placeholders is covered in [`docs/media/README.md`](docs/media/README.md).
+| Metric          | Value                                                             |
+| --------------- | ----------------------------------------------------------------- |
+| Roles           | 3 (buyer, seller, admin) with route and API level checks          |
+| Data model      | 9 MongoDB collections, analytics through aggregation pipelines    |
+| Automated tests | 89 on the server, plus type check, lint and format checks in CI   |
+| Payments        | Stripe Checkout with signed webhooks and server-side verification |
+| Resilience      | Cold-start retries, route skeletons and a waking-up state         |
+| Accessibility   | Skip link, keyboard support, reduced motion and AA contrast       |
 
 ## Overview
 
@@ -186,6 +217,28 @@ and an AI concierge helps shoppers find the right item. This repository is the w
 - The client signs people in with Better Auth and issues short-lived JWTs.
 - The API verifies each token against the client's JWKS endpoint and enforces role checks on every route.
 - Prices are always read from the database on the server, never trusted from the browser.
+
+## Order lifecycle
+
+<p align="center">
+  <img src="docs/media/order-flow.svg" alt="Order lifecycle from pending to reviewed" width="100%" />
+</p>
+
+## Data model
+
+<p align="center">
+  <img src="docs/media/data-model.svg" alt="Kova data model with nine MongoDB collections" width="100%" />
+</p>
+
+## Design system
+
+Kova uses a warm **Terracotta and Ivory** identity in light and dark mode, set in Playfair Display for headlines and
+Inter for text. Deeper accent shades are used for small text and white-on-colour labels, so contrast stays above
+4.5:1 (WCAG AA).
+
+<p align="center">
+  <img src="docs/media/palette.svg" alt="Kova colour palette in light and dark mode" width="100%" />
+</p>
 
 ## Local setup
 
