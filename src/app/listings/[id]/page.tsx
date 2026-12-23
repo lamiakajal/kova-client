@@ -2,9 +2,12 @@ import { CalendarDays, Eye, MapPin, ShieldCheck, Truck } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 import { Avatar } from '@/components/layout/user-menu';
 import { ConditionBadge } from '@/components/listings/condition-badge';
 import { ListingGallery } from '@/components/listings/listing-gallery';
+import { ShareButton } from '@/components/listings/share-button';
+import { SimilarListings } from '@/components/listings/similar-listings';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
@@ -145,6 +148,7 @@ export default async function ListingDetailsPage({ params }: { params: Params })
               </Link>
             )}
             <WishlistButton listingId={listing.id} variant="labelled" />
+            <ShareButton title={listing.title} />
           </div>
 
           <ul className="mt-6 space-y-3 text-sm text-ink">
@@ -180,9 +184,12 @@ export default async function ListingDetailsPage({ params }: { params: Params })
                   className="size-14 text-base"
                 />
                 <div className="min-w-0">
-                  <p className="truncate font-semibold text-ink">
+                  <Link
+                    href={`/sellers/${listing.seller.id}`}
+                    className="block truncate font-semibold text-ink hover:text-accent-text hover:underline"
+                  >
                     {listing.seller.businessName ?? listing.seller.name}
-                  </p>
+                  </Link>
                   <p className="text-sm text-muted">
                     Member since {formatMonthYear(listing.seller.memberSince)}
                   </p>
@@ -223,6 +230,11 @@ export default async function ListingDetailsPage({ params }: { params: Params })
             ))}
           </div>
         </section>
+      )}
+      {listing.category && (
+        <Suspense fallback={null}>
+          <SimilarListings categorySlug={listing.category.slug} excludeId={listing.id} />
+        </Suspense>
       )}
     </Container>
   );

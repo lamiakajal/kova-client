@@ -4,6 +4,7 @@ import { buttonVariants } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { getCategories, searchListings } from '@/lib/data';
 import { hasActiveFilters, type ListingSearchParams } from '@/lib/listing-search';
+import { ActiveFilters } from './active-filters';
 import { FiltersPanel } from './filters-panel';
 import { ListingGrid } from './listing-grid';
 import { Pagination } from './pagination';
@@ -56,7 +57,10 @@ export async function ListingsBrowser({
             }
           />
         ) : (
-          <Results basePath={basePath} params={linkParams} data={resultsOutcome.value} />
+          <>
+            <ActiveFilters basePath={basePath} params={linkParams} categories={categories} />
+            <Results basePath={basePath} params={linkParams} data={resultsOutcome.value} />
+          </>
         )}
       </div>
     </div>
