@@ -35,9 +35,35 @@ Terracotta light theme, using the demo accounts from the main README.
 
 Keep each PNG under about 400 KB (export as PNG, then run it through a tool such as Squoosh).
 
-## Record the demo
+## Record a real demo
 
-Record the live site with a free tool such as ScreenToGif or ShareX at 1280 x 720, 12 to 15 frames per second.
-A good route: home hero, a search with filters, a listing, add to wishlist, checkout with the Stripe test card,
-the receipt, then the admin dashboard. For a longer walkthrough, upload a video to YouTube and link it in the
-main README instead.
+The current `demo.gif` is concept art. Replace it with a recording of the live site.
+
+**Set up**
+
+1. Use Chrome in a fresh window sized **1280 x 720** (DevTools, Device toolbar, "Responsive", 1280 x 720), light theme.
+2. Wake the API first by opening the site once, so the recording starts fast.
+3. Sign in with the demo accounts from the main README. Use the Stripe test card for payment.
+4. Record with ScreenToGif or ShareX at 12 to 15 frames per second, no audio.
+
+**Shot list (about 40 seconds)**
+
+| Time     | What to do                                                                        |
+| -------- | --------------------------------------------------------------------------------- |
+| 0 to 5   | Home page: let the hero slideshow change, switch the All, Modern and Vintage tabs |
+| 5 to 12  | Browse: search, apply two filters, show the filter chips, remove one              |
+| 12 to 18 | Open a listing: gallery, Share, wishlist heart, then the seller profile           |
+| 18 to 24 | Ask Kova Concierge for an item and show the product card it returns               |
+| 24 to 32 | Checkout with the Stripe test card, then the success dialog and the receipt       |
+| 32 to 40 | Sign in as admin: dashboard charts, then Orders with a search and date filter     |
+
+**Export**
+
+Keep the file under 10 MB, since GitHub renders larger GIFs slowly. If you recorded a video, convert it with
+ffmpeg:
+
+```bash
+ffmpeg -i demo.mp4 -vf "fps=12,scale=1280:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse" demo.gif
+```
+
+For a longer walkthrough, upload a video to YouTube and add its link under the demo section of the main README.
