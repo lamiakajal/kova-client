@@ -17,12 +17,15 @@ import { notify } from '@/lib/notify';
 interface WishlistContextValue {
   /** False for guests and administrators, who cannot save listings. */
   enabled: boolean;
+  /** How many listings are saved right now. */
+  count: number;
   isSaved: (listingId: string) => boolean;
   toggle: (listingId: string) => Promise<void>;
 }
 
 const WishlistContext = createContext<WishlistContextValue>({
   enabled: false,
+  count: 0,
   isSaved: () => false,
   toggle: async () => undefined,
 });
@@ -92,7 +95,12 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo<WishlistContextValue>(
-    () => ({ enabled: role !== 'admin', isSaved: (id) => saved.has(id), toggle }),
+    () => ({
+      enabled: role !== 'admin',
+      count: saved.size,
+      isSaved: (id) => saved.has(id),
+      toggle,
+    }),
     [role, saved, toggle],
   );
 
