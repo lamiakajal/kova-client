@@ -1,6 +1,6 @@
 import { ApiError } from './api-error';
 import { PAGE_SIZE, type ListingSearchParams } from './listing-search';
-import type { Category, Listing, PaginatedListings, PublicReview } from './types';
+import type { Category, Listing, PaginatedListings, PublicReview, SellerProfile } from './types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api/v1';
 
@@ -108,6 +108,18 @@ export async function getTestimonials(limit = 6, { patient }: { patient?: boolea
     revalidate: 120,
     patient,
   });
+  return data.items;
+}
+
+export function getSellerProfile(id: string) {
+  return apiGet<SellerProfile>(`/sellers/${encodeURIComponent(id)}`, { revalidate: 60 });
+}
+
+export async function getSellerListings(id: string, limit = 24) {
+  const data = await apiGet<PaginatedListings>(
+    `/listings?seller=${encodeURIComponent(id)}&limit=${limit}&sort=newest`,
+    { revalidate: 30 },
+  );
   return data.items;
 }
 

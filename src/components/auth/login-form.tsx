@@ -12,6 +12,7 @@ import { notify } from '@/lib/notify';
 import { dashboardPathFor } from '@/lib/roles';
 import { loginSchema, type LoginValues } from '@/lib/validators/auth';
 import { Field } from './field';
+import { GoogleButton } from './google-button';
 import { PasswordInput } from './password-input';
 
 /** Only allow same-site relative redirects after login. */
@@ -47,32 +48,35 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-      <Field label="Email" htmlFor="email" error={errors.email?.message}>
-        <Input
-          id="email"
-          type="email"
-          autoComplete="email"
-          placeholder="you@example.com"
-          aria-invalid={!!errors.email}
-          {...register('email')}
-        />
-      </Field>
+    <div className="space-y-5">
+      <GoogleButton callbackURL={safeCallback(callbackUrl) ?? '/dashboard'} />
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+        <Field label="Email" htmlFor="email" error={errors.email?.message}>
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            aria-invalid={!!errors.email}
+            {...register('email')}
+          />
+        </Field>
 
-      <Field label="Password" htmlFor="password" error={errors.password?.message}>
-        <PasswordInput
-          id="password"
-          autoComplete="current-password"
-          placeholder="Your password"
-          aria-invalid={!!errors.password}
-          {...register('password')}
-        />
-      </Field>
+        <Field label="Password" htmlFor="password" error={errors.password?.message}>
+          <PasswordInput
+            id="password"
+            autoComplete="current-password"
+            placeholder="Your password"
+            aria-invalid={!!errors.password}
+            {...register('password')}
+          />
+        </Field>
 
-      <Button type="submit" size="lg" className="w-full" disabled={submitting}>
-        {submitting && <Loader2 className="animate-spin" />}
-        {submitting ? 'Signing in' : 'Sign in'}
-      </Button>
-    </form>
+        <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+          {submitting && <Loader2 className="animate-spin" />}
+          {submitting ? 'Signing in' : 'Sign in'}
+        </Button>
+      </form>
+    </div>
   );
 }
