@@ -17,7 +17,7 @@ export default async function UnauthorizedPage({
   const banned = reason === 'banned';
 
   return (
-    <section className="py-20 sm:py-28">
+    <section className="flex min-h-[70vh] items-center py-20 sm:py-28">
       <Container className="max-w-xl text-center">
         <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-danger-soft text-danger">
           <ShieldAlert className="size-6" />

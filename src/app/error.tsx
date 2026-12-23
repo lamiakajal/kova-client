@@ -11,7 +11,7 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   return (
-    <section className="py-20 sm:py-28">
+    <section className="flex min-h-[70vh] items-center py-20 sm:py-28">
       <Container className="max-w-xl text-center">
         <h1 className="font-serif text-4xl tracking-tight text-ink sm:text-5xl">
           Something went wrong
