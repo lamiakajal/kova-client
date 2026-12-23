@@ -215,3 +215,15 @@ export interface AdminReview {
   seller: { id: string; name: string };
   listingTitle: string;
 }
+
+export interface SellerProfile {
+  id: string;
+  name: string;
+  businessName: string | null;
+  businessDescription: string | null;
+  image: string | null;
+  memberSince: string | null;
+  verified: boolean;
+  rating: { average: number | null; count: number };
+  listingCount: number;
+}
