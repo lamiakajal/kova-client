@@ -13,7 +13,7 @@
     "seed:admin": "tsx --env-file=.env.local scripts/seed-admin.ts"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.22",
+    "@hookform/resolvers": "^7.0.24",
     "@vercel/functions": "^4.0.7",
     "better-auth": "^1.7.30",
     "class-variance-authority": "^0.7.1",
