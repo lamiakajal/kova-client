@@ -38,7 +38,7 @@ export function MessagesList({ messages }: { messages: ContactMessage[] }) {
       {messages.map((message) => (
         <li key={message.id}>
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="pt-5 sm:pt-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="flex items-center gap-2 font-medium text-ink">

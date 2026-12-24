@@ -30,7 +30,7 @@ export default async function EditListingPage({ params }: { params: Promise<{ id
         description="Saving your changes sends the listing back for review before it is shown again."
       />
       <Card className="max-w-3xl">
-        <CardContent className="pt-6">
+        <CardContent className="pt-5 sm:pt-6">
           <ListingForm
             categories={categories}
             listingId={listing.id}

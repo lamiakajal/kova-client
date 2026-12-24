@@ -111,6 +111,20 @@ Payments run in Stripe **test mode**, so no real money moves.
   </tr>
 </table>
 
+<details>
+<summary><b>Full home page, light and dark</b> (click to expand)</summary>
+
+<br />
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/media/screenshots/full-page-light.webp" alt="Full Kova home page in light mode" width="100%" /><br /><sub><b>Light</b></sub></td>
+    <td width="50%" valign="top"><img src="docs/media/screenshots/full-page-dark.webp" alt="Full Kova home page in dark mode" width="100%" /><br /><sub><b>Dark</b></sub></td>
+  </tr>
+</table>
+
+</details>
+
 > Adding your own captures is covered in [`docs/media/README.md`](docs/media/README.md).
 
 ## Highlights

@@ -11,7 +11,7 @@ interface StatCardProps {
 export function StatCard({ label, value, icon: Icon, hint }: StatCardProps) {
   return (
     <Card>
-      <CardContent className="flex items-center gap-4 pt-6">
+      <CardContent className="flex items-center gap-4 pt-5 sm:pt-6">
         <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
           <Icon className="size-5" />
         </span>

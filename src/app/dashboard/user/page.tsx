@@ -39,7 +39,7 @@ export default async function UserDashboardPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         {stats.map((stat) => (
           <Card key={stat.label}>
-            <CardContent className="flex items-center gap-4 pt-6">
+            <CardContent className="flex items-center gap-4 pt-5 sm:pt-6">
               <span className="inline-flex size-12 items-center justify-center rounded-full bg-accent-soft text-accent">
                 <stat.icon className="size-5" />
               </span>

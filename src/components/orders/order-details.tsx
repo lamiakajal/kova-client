@@ -29,7 +29,7 @@ export function OrderDetails({ order, viewer }: { order: Order; viewer: OrderVie
     <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
       <div className="space-y-6">
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="pt-5 sm:pt-6">
             <div className="flex gap-4">
               <div className="relative size-24 shrink-0 overflow-hidden rounded-xl border border-line bg-subtle">
                 <ListingImage
