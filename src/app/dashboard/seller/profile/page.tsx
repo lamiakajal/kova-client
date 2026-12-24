@@ -16,7 +16,7 @@ export default async function ProfilePage() {
         description="Update your personal details and contact information."
       />
       <Card className="max-w-3xl">
-        <CardContent className="pt-6">
+        <CardContent className="pt-5 sm:pt-6">
           <ProfileForm user={user} showBusiness />
         </CardContent>
       </Card>

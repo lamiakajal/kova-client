@@ -65,7 +65,7 @@ export default async function AccountDetailsPage({ params }: { params: Promise<{
       <PageHeader title={user.name} description={user.email} />
 
       <Card>
-        <CardContent className="flex flex-col gap-6 pt-6 sm:flex-row sm:items-center">
+        <CardContent className="flex flex-col gap-6 pt-5 sm:flex-row sm:items-center sm:pt-6">
           <Avatar user={user} className="size-20 text-xl" />
           <dl className="grid flex-1 gap-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
             <div>

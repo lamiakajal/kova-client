@@ -18,7 +18,7 @@ export default async function CreateListingPage() {
         description="Add clear photos and an honest description. New listings are reviewed before they go live."
       />
       <Card className="max-w-3xl">
-        <CardContent className="pt-6">
+        <CardContent className="pt-5 sm:pt-6">
           <ListingForm categories={categories} />
         </CardContent>
       </Card>

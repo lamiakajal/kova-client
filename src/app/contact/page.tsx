@@ -65,7 +65,7 @@ export default async function ContactPage() {
         </div>
 
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="pt-5 sm:pt-6">
             <ContactForm defaultName={session?.user.name} defaultEmail={session?.user.email} />
           </CardContent>
         </Card>
