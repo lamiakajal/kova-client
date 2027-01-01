@@ -21,7 +21,7 @@ jobs:
       BETTER_AUTH_SECRET: k9Xv2mQ7pL4wR8tZ1bN6cY3hJ5dF0gS2
       MONGODB_URI: mongodb://127.0.0.1:27017
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:
